@@ -1,0 +1,1607 @@
+                                                An improved asymptotic coefficient
+                                                      for Waring’s problem
+                                                                   Morley Davidson
+
+                                                          4 December 2026           (version 2)
+
+
+                                                                        Abstract
+                                Let G(k) denote the least number of positive integral kth powers sufficient to represent every
+                            sufficiently large positive integer. We obtain lim supk→∞ G(k)/k ≤ 6.216216301169. Averaging
+hexagon:2612.00087v2
+
+
+
+
+                            the Taylor shift over prime multiples and completing the count of close coefficient pairs give the
+                            first conductor profile. An exact supporting line for the degree-four Fourier estimate sharpens
+                            the tail of the refined profile. This approach also yields new bounds for small k starting at degree
+                            seven; a fractional smooth moment and two shortenings give G(7) ≤ 30. We give fixed-degree
+                            bounds through degree twenty and compare them with bounds uniform over number fields.
+
+
+                       1    Introduction
+                       In a preprint submitted to arXiv on 22 November 2026, Chow and Dietmann [5] proved that
+                       G(k) ≪ k, giving the first upper bound in Waring’s problem that grows only linearly with k, finally
+                       improving long-standing bounds with k log k. What is the smallest possible implied constant, if we
+                       set aside congruence obstructions?
+                           For comparison across all exponents, write C = lim supk→∞ G(k)/k. In a preprint submitted
+                       to arXiv on 27 November, we obtained C ⪅ 6.873 by estimating the large values of a restricted
+                       Weyl sum [6, Theorem 1.1]. Meanwhile, on 29 November, Wooley posted a preprint on Hexagon;
+                       by retaining two Taylor coefficients in the estimate for the entries of the Gram matrix, he obtained
+                       C ⪅ 6.283 [16, Appendix A]. We learned of his preprint on 30 November, the same day our own
+                       appeared on arXiv at 8 p.m. EST. Some earlier advances in Waring’s problem came decades apart.
+                       In this instance several sharpenings appeared within days. This report is itself an example of that
+                       hypermodern, AI-driven phenomenon; the same goes for the current revision.
+                           In fact, this was the second such turnaround for me in twenty-four hours. In the morning
+                       I heard from someone outside number theory whose AI had improved an upper bound for the
+                       irrationality exponent of ζ(3) that I had recently posted on GitHub. Within 45 minutes of reading
+                       that email, I was able to reply with a further sharpening of some substance. All I had done was
+                       ask my AI to combine our ideas. When much the same thing happened with Waring’s problem,
+                       I had to laugh. There is something genuinely funny about seeing successive improvements to
+                       bounds on such venerable problems arrive only hours apart. That is partly why I am sending this
+                       report out now. I could give the AI another few hours, of course, but by then I might have more
+                       correspondence to answer!
+                           This report, written almost entirely by AI beyond the first section, is offered in the spirit of
+                       Wooley’s invitation to a community effort [16, p. 2]. For k > 3, the hope is to bring the upper
+                       bound for G(k) substantially closer to 2k + 1, perhaps even to reach it whenever congruence
+                       conditions permit. The first version treated the limiting coefficient. At fixed degree a saving must
+
+                                                                             1
+cover a whole range of amplitudes with one choice of marked roots. The seventh- and eighth-power
+arguments below illustrate this requirement.
+    One experiment seems worth trying. Give several groups the original problem and the earlier
+literature, but deliberately withhold the most recent optimizations from the AI systems they use.
+Different models shown the same refinements may all be drawn back to the same proof. We suspect
+that a focused search under these conditions would stand a better chance of finding another route
+to a linear bound, perhaps one along which the coefficient could be reduced much further.
+    The starting point here is quite concrete. Wooley singles out moduli containing both first and
+higher powers of primes in Remark A.28 of [16]. The arithmetic B-process of [6, Proposition 3.3]
+already applies to such moduli.
+
+Theorem 1. One has C ≤ 6.216216301169.
+
+    The first three rows of the table show how far the two preprints take us when their estimates
+are used directly. The remaining rows give the gains from the arguments of Sections 4–7. All six
+upper bounds are rounded upwards to three decimal places. Section 2 explains how the limiting
+conductor calculation yields an estimate for G(k).
+
+       Estimates used                                                      Upper bound for C
+       Wooley’s two-coefficient estimate and original differencing lines               6.283
+       Wooley’s estimate with the exponent pair (1/9, 13/18)                           6.270
+       Wooley’s estimate with arithmetic exponent pairs through depth 25               6.258
+       Two-coefficient estimates as inputs to the transforms                           6.257
+       Prime-multiplier estimate combined with those transforms                        6.233
+       Prime-multiplier estimate and cancellation in the pair count                    6.220
+
+    The calculation in the first version [7] gives C ≤ 6.219680188. Wooley’s revised preprint
+of 3 December gives the coefficient 6.219627 . . . together with an explicit secondary term [17,
+Theorem A.1]. The refined construction in [8] gives 6.216216302. Section 9 uses the exact
+supporting line of one of its Fourier estimates to obtain Theorem 1. For finite degrees the
+chronological comparison is as follows.
+
+
+
+
+                                                 2
+Table 1: Upper bounds for all sufficiently large eligible targets. The arrow runs from the journal
+bound to the best bound cited here from other authors by 3 December 2026. In the field column
+Γ∗k = supK Γ0,K (k) is the uniform primitive local width.
+          k Earlier G(k) G(k) here GK (k), all K                  Sources and dates
+          5          17               17   17                     Vaughan–Wooley 1995; F2
+          6          24               24   24                     Vaughan–Wooley 1994; F2
+          7          31               30   30                     Wooley 2016; C3, F4
+          8     39 → 37               37   38                     Wooley 2016; W3; R1, F2
+          9     47 → 44               43   44                     Wooley 2016; W3; F2
+         10     55 → 50               50   50                     Wooley 2016; W3; F2
+         11     63 → 57               56   60                     Wooley 2016; W3; R1, F2
+         12     72 → 63               62   max(66, Γ∗k ) ≤ 229    Wooley 2016; W3; R1, F2
+         13     81 → 69               69   72                     Wooley 2016; W3; R1, F2
+         14     89 → 76               75   max(80, Γ∗k ) ≤ 110    Brüdern–Wooley 2023; W3; R1, F2
+         15     97 → 82               82   86                     Brüdern–Wooley 2023; W3; R1, F2
+         16    105 → 88               88   max(94, Γ∗k ) ≤ 320    Brüdern–Wooley 2023; W3; R1, F2
+         17    113 → 95               94   100                    Brüdern–Wooley 2023; W3; R1, F2
+         18   121 → 101              100   106                    Brüdern–Wooley 2023; W3; R1, F2
+         19   129 → 107              107   114                    Brüdern–Wooley 2023; W3; R1, F2
+         20   137 → 113              113   max(120, Γ∗k ) ≤ 421   Brüdern–Wooley 2023; W3; R1, F2
+
+
+The journal bounds are from Vaughan and Wooley, Wooley, and Brüdern and Wooley [10, 11, 15, 2].
+W3 is Wooley’s public 3 December revision [17, Tables 9 and 14]. R1 denotes the author’s 1
+December classical estimates, proved with the certificates of Section 11; F2 denotes the public
+2 December Waring–Siegel preprint [8]. C3 denotes the classical seventh-power proof in the
+replacement of [6], submitted December 3. The proof is given in Section 10. F4 denotes the
+author’s unpublished number-field extension of 4 December. In that row F2 gives 31. Bold classical
+entries improve on the earlier classical bounds. At degree nine the rational bound 43 already
+appears in F2. The last inequalities at degrees 12, 14, 16, 20 give explicit upper bounds for the
+maximum over all fields; their derivation is in Section 12.
+
+
+2    A conductor estimate and its cost
+Let X be the length scale, m a squarefree product of marked primes and q | mk . For a fixed k, the
+number of marked primes is bounded and the primes tend to infinity with X. Put U = log q/ log X.
+A function s(U ) measures the saving in
+                   X             k
+                           e2πian /q ≪k,ε X 1−s(U )+ε mC1 ,          (a, q) = 1,   |I| ≤ X.
+                   n∈I
+                 (n,m)=1
+
+The implied constant may depend on the number of marks and on the finite list of estimates. What
+matters here is the exponent C1 of m. On any fixed conductor interval it is independent of k, so in
+a step with m ≤ X M/k the exponent lost to the radical tends to zero for fixed M . Orthogonality
+handles the part of the Gram matrix with q ≤ X.
+    For U ≥ 1 we take s positive, continuous, piecewise affine and nonincreasing. On compact
+intervals we can attain this saving with arbitrarily small loss as k → ∞. Beyond an integer cutoff
+we use the two lines of Section 8.
+
+
+                                                       3
+    Let u0 + s(u0 ) = 2 and t0 = s(u0 ). All profiles used here have slopes in [−1/2, 0] and s(1) = 1/2,
+so u0 is unique. Then
+
+                                                          2 − t0     ∞ −s′ (U )
+                                                                      Z
+                C ≤ max{4, C(s)},          C(s) = 2 + log        +2             dU.                 (1)
+                                                            t0      u0 U s(U )
+
+Here s′ (U ) denotes the derivative on the open affine pieces. The 4 allows for primitive local
+solubility for all k. All the coefficients in this note exceed 4.
+
+Derivation of (1). Let Er denote an admissible excess in a marked r-th moment of size X r−k+Er ,
+allowing the usual arbitrarily small exponent loss. Write d = Er /k. For 1 < L < M , a uniform
+conductor saving strictly greater than 2z on 1 ≤ U ≤ M gives
+
+                               Er+2 ≤ max{0, (1 − L/k)Er , Er − 2z}.                                (2)
+
+There are two contributions in the moment recursion [6, Lemma 4.1 and Proposition 4.2]. On
+each fibre the Gram estimate controls the sum of squared large values at level X 1−z /2, while the
+complementary values supply the factor X −2z . The proof requires only a uniform saving above 2z
+on the indicated interval. We are therefore free to use any of the conductor estimates established
+below.
+    For the initial moment, choose d0 = t0 /u0 . Wooley’s smooth even-moment estimate gives
+Er0 /k ≤ d0 with r0 /k → 1 − d0 − log d0 [14, Lemma 2.1]. Why does it apply to the marked roots?
+At even order the moment counts solutions by orthogonality, and the marked roots form a subset
+of the smooth ones. This choice of r0 also satisfies r0 ≥ k + 2.
+    Fix R large. With 2z just below s(U ) and L just below U , the decrease per unit of r/k in (2)
+approaches 12 min{U d, s(U )}. For d = s(U )/U the two quantities agree and this choice maximizes
+the minimum. On [u0 , R] this relation parametrizes d continuously and strictly decreasingly. For a
+rigorous approximation, take a finite mesh in U and replace U, s(U ) by (1 − δ)U, (1 − δ)s(U ) in
+L, 2z. Monotonicity gives coverage on [1, U ] at every mesh point, and for all sufficiently large k the
+radical losses fit inside the slack. For the resulting finite maximum V (d) = 12 maxi min{Li d, 2zi },
+each step of (2) decreases the integral of 1/V to any fixed stopping level by at least 2/k, until the
+last step. Uniform approximation on this compact positive range and then δ ↓ 0 give the limiting
+cost
+                                                                  −s′ (U )
+                             Z d0                             Z R
+                                       dx        2    2
+                           2                  =     − +2                   dU.
+                              s(R)/R s(U (x))   u0 R           u0 U s(U )
+
+Since u0 = 2 − t0 , adding the seed turns 1 − d0 − log d0 + 2/u0 into 2 + log((2 − t0 )/t0 ).
+    To justify the unbounded conductor range, take any integer R ≥ 300 beyond the modified part
+and keep it fixed while k → ∞. At R we have s(R) = 1/[R(R+1)]. The growing-conductor√estimate
+in [6, §5, proof of Lemma 5.1] lets us continue with z = 1/(14M 2 ) with R ≤ M ≤ H = k/8 and
+L = bM , where b = 99999/100000. At   √ conductors below R all these tests retain the fixed-prefix
+saving up to ok (1), since M/k ≤ 1/(8 k). The switch at R costs O(1/R) in normalized order. The
+subsequent speed is proportional to d2/3 until the cap H, so its integrated cost starting at d ≍ R−3
+is also O(1/R). At the√cap one follows the linear branch down to d∗ = 16/[k 3/2 (log k + 8.1)], at
+extra cost O(log log k/ k).          √
+    Taking the even integer a = 2⌈8 k⌉ now gives Er < aρ, with ρ−1 = k(log k + 8.02113). The
+minor-arc estimate, major-arc pruning and local solubility in [6, §6] give G(k) ≤ r + a + 1 after
+allowing r ≥ 4k + 4. The added orders cost o(k) apart from this local threshold. Taking k → ∞
+first and then R → ∞ proves (1).
+
+
+                                                   4
+3    A gain from one exponent pair
+For D ≥ 3, Wooley’s Corollary A.10 supplies the limiting saving
+                                      max{0, min(1, 2U/(D + 1), D + 1 − U )}
+                          wD (U ) =                                          .
+                                                    D(D + 1)
+Together with completion and the three iterated differencing lines, their maximum is σW of [16,
+(A.5)]. For an integer D ≥ 4 and D ≤ U ≤ D + 1 it is
+                                                D+1−U          1
+                                                                          
+                            σW (U ) = max               ,               .                             (3)
+                                                D(D + 1) (D + 1)(D + 2)
+Each arithmetic exponent pair (κ, λ) supplies a further line, 1 − λ − κ(U − 1), by [6, Proposition 3.3].
+Consider just one. Applying ABAA from right to left to (1/2, 1/2) gives (1/9, 13/18), hence the
+line (7 − 2U )/18. Between U = 2 and U = 13/5 it lies strictly above the old profile: there σW
+follows (3 − U )/6 up to 9/4 and (4 − U )/14 thereafter. At the two endpoints the profiles meet,
+with values 1/6 and 1/10. The gain on this interval can be evaluated by hand.
+    For s(U ) = aU + b > 0 on l ≤ U ≤ h with a < 0, the contribution to the integral in (1) is
+                                            −2a     s(l)h
+                                                                
+                                                log       .                                           (4)
+                                             b      s(h)l
+    Flat pieces contribute zero. The old seed u0 = 9/5 is unchanged in this example. The exact
+decrease of C(s) is
+                         2     3 1       13 4        13
+                           log + log         − log       = 0.01234966885 . . . .
+                         3     2 2        9     7     6
+Allowing a larger finite collection of pair lines gives the third row of the table. The next sections
+give the additional estimates used in the remaining rows.
+
+
+4    Averaging over the Taylor step
+Write e(t) = exp(2πit). We first work with the monomial sum itself. Its Taylor expansion has
+more coefficients than we shall need: only the last two enter the count. In particular a real linear
+twist is harmless, since for a fixed multiplier b it affects only the first coefficient.
+
+Conductor estimate. Let D ≥ 3 be fixed and k > D. Suppose that m is a product of at most
+J distinct primes exceeding k, that q | mk , (a0 , q) = 1, and that q = X U with D − 1 ≤ U ≤ D.
+For any interval I of at most X consecutive integers, let
+                                                  X
+                                          S=              e(a0 nk /q).
+                                                  n∈I
+                                                (n,m)=1
+
+At a fixed compact range of conductors U , suppose m ≤ X M/k with M bounded. In the limiting
+conductor test, the following saving is available:
+                         1 + βD (U )                             D−U D−2     U
+                                                                                     
+             ωD (U ) =               ,     βD (U ) = min            ,    1−                 .        (M)
+                         D(D + 1)                                 D   D     D+1
+Precisely, every strictly smaller saving holds locally uniformly for all sufficiently large k, up to X ϵ .
+At U = D use Wooley’s two-coefficient estimate. All implied constants may depend on k, J, D, ϵ.
+
+                                                      5
+The shifted mean.         Put ξ = U/(D + 1), fix 0 < β < βD (U ), let B = X β , and set
+                                                                                                    X
+           Y                                                                                              
+                 max(1,⌈vp (q)/(D+1)⌉)               D+1
+      A=         p                       ,   g=A           /q,    h = (g, A),     R = A/h,     Y =     .
+           p|m
+                                                                                                   2AB
+
+Then 1 ≤ g ≤ mD+1 , A = X ξ+OD (M/k) , and R = X ξ+OD (M/k) . Take b from the primes of [B, 2B)
+coprime to m. Their number is ≫ B/ log B. Average the identity given by replacing the original
+summation variable by n + Aby, for each such b and 1 ≤ y ≤ Y . For fixed n, b the permitted y’s
+form an interval, and (n + Aby, m) = (n, m). The y-phase has degree at most D modulo one, with
+coefficients                                       !
+                                              a0 k
+                                  αi (n, b) =       (Ab)i nk−i .
+                                              q i
+All centers n are in an interval of length O(X). Let M count ordered pairs of centers (n, b), (n′ , b′ )
+for which the last two coordinates differ modulo one by at most 2Y −D and 2Y 1−D , respectively.
+With w = D(D + 1)/2, the critical Vinogradov mean-value theorem gives
+                                                                    1/(2w)
+                                             |S|        M
+                                                          
+                                                 ≪ Xϵ                         .                                (M1)
+                                              X       (BX)2
+To obtain (M1), first bound the sum over the allowed interval by twice the largest absolute value
+of a prefix sum. Partial summation lets us move the coefficient vector anywhere in the box below
+at the cost of a fixed factor in this maximal bound. The box is i [αi − Y −i , αi + Y −i ]. The 2w-th
+                                                               Q
+
+moment of the maximal sum on the torus is O(Y w+ϵ ), by dyadic decomposition of prefixes      and the
+critical mean value theorem [1, 16]. If ν counts the boxes through a point, then ν ≪ Y −w M,
+                                                                                     R 2
+
+by counting overlaps, dropping all but the last two coordinate restrictions. Cauchy’s inequality
+therefore gives b,n (max | y |)w ≪ Y w+ϵ M1/2 . Hölder’s inequality on the O(BX) centers and
+                 P           P
+
+the normalizing factor Y #{b} give (M1).
+
+The two moduli. Write u = k − D. Since 2AY −D < 1 by the strict first bound on β for
+sufficiently large k, the last coefficient is exactly equal modulo one. Hence
+                                             bD nu ≡ b′D n′u      (mod R).                                     (M2)
+Multiplying the penultimate-coordinate condition by h2 /(h2 , g) gives
+
+                 b′D−1 n′u+1 − bD−1 nu+1
+            K                            ≤ δ,                 δ = 2Y 1−D h2 /(h2 , g),       (K, R) = 1.       (M3)
+                            R2
+                 k
+                     g/(h2 , g). At any p | R one has vp (g) < vp (A), so vp (h) = vp (g), and p | q.
+                      
+Indeed K = a0 D−1
+The binomial coefficients in (M2) and (M3) are units at these primes.
+
+Stationary congruence for two different primes. Fix b =             ̸ b′ . By (M2) and Hensel lifting
+there are at most uJ choices of compatible local roots c, one in each Z×       p for p | R, satisfying
+cu = (b/b′ )D and n′ ≡ cn (mod R). For a fixed root choice put C = bc − b′ , d = (C, R), s = R/d
+and bn′ − b′ n = dH. The gcd is taken prime by prime, with valuations truncated at those of R.
+Then (H, s) = 1, and for fixed b, b′ the possible H’s lie in an interval of length O(BX/d). Suppose
+first that s > 1. Let pe ∥R and j = vp (C) < e. As a polynomial in the p-adic variable x, set
+                                                     ′           u+1
+                                             ′D−1    b x + dH
+                               F (x) = b                                 − bD−1 xu+1 .
+                                                         b
+
+                                                              6
+The point x∗ = dH/C is a unit, and pe−j | n − x∗ . At x∗ the expression in parentheses equals cx∗ .
+Consequently
+                                          bD−1
+                                F (x∗ ) =      Cxu+1
+                                                 ∗   ,    F ′ (x∗ ) = 0.
+                                           b′
+For ℓ ≥ 2 the ℓ-th Taylor coefficient is a p-integral multiple of (b′ /(bc))ℓ−1 − 1, hence is divisible
+by pj . Therefore F (n) ≡ F (x∗ ) (mod p2e−j ). At a prime with vp (C) ≥ e, the relation n′ ≡ cn
+(mod pe ) directly gives pe | F (n). Combining the congruences gives
+
+                   d | F (n),      F (n)/d ≡ Kc H u+1       (mod s2 ),   (Kc , s) = 1,
+
+since locally Kc = (bD−1 /b′ )(C/d)(d/C)u+1 at the primes of s. Multiplying (M3) by d now gives
+∥KKc H u+1 /s2 ∥ ≤ dδ. For each H, n is fixed modulo s from Cn ≡ dH mod R, and modulo b from
+bn′ = b′ n + dH. It has at most O(1 + X/(bs)) possible values.
+
+A discrepancy estimate. In any interval of length L, the number of integers t coprime to s
+with ∥vtu+1 /s2 ∥ ≤ ∆, where (v, s) = 1, is
+
+                                      O X ϵ (∆L + s)
+                                                        
+                                                              (s > 1).                              (M4)
+
+In a full period, the target contains at most 2∆s2 nonzero residues for 0 ≤ ∆ ≤ 1/2, and each unit
+value has at most (u + 1)J preimages. For a remaining interval of length at most s2 , expand both
+interval indicators in additive characters, omitting the zero residue from the target. For target
+frequency ℓ = ̸ 0 mod s2 , the completed sum, with any linear twist, is Ok,J (s(ℓ, s2 )1/2 ). First divide
+out the common factor of the coefficient and the prime-power modulus. A nonzero sum requires
+that this factor also divide the linear twist. If the remaining exponent is one, the Weil bound
+applies. For higher exponents every unit stationary point has invertible second derivative since
+p > k, giving the square-root bound by stationary phase. A prime at which the nonlinear term
+vanishes is bounded trivially. Completion in the interval costs O(log(2s)); the absolute normalized
+Fourier coefficient of the target at 1 ≤ |ℓ| ≤ s2 /2 is O(1/|ℓ|). The gcd-weighted harmonic sum costs
+O(τ (s2 ) log(2s)). The zero Fourier term costs O(∆L). This proves (M4), with ∆ > 1/2 handled
+trivially. It follows that, for s > 1, the contribution for a fixed (b, b′ , c), divided by X 2 , is
+
+                    ≪ X ϵ (1 + X/(Bs))(BXδ + s)/X 2 ≪ X ϵ {1/(BX) + dδ/R},                          (M5)
+
+where BR < X.
+
+Degenerate pairs. For every fixed b, b′ the count with the original coordinate conditions is
+O(X 1+ϵ+OD (M/k) ). To see this, partition the last two torus coordinates into boxes of the given
+side lengths. Cauchy’s inequality applied to the box occupancies, including their finitely many
+neighboring boxes, bounds the cross count by the geometric mean of the diagonal counts with
+the side lengths enlarged by an absolute factor. For b = b′ use (M2) and (M3), and partition
+the roots n into Ok,J (1) classes as in Wooley’s Lemma A.6, so n 7→ nu , nu+1 preserve difference
+valuations within a class. Cauchy’s inequality on occupancies permits these classes to be treated
+separately. The first congruence requires n′ ≡ n mod R on one class. The equal-first-coordinate
+part of Wooley’s Lemma A.8, with r1 = R, r2 = R2 , L ≪ X, then bounds the diagonal count by
+
+                                ≪k,J X + X 2 /R2 + τ (R2 )δ(X + X 2 /R).
+
+Here 2ξ ≥ 1 and ξ + (D − 1)(1 − ξ − β) > 1, giving the desired bound. All fixed enlargements still
+force (M2), by its strict margin.
+
+                                                    7
+    For every root choice one has d | bk − b′k , by raising bc ≡ b′ mod d to the u-th power. Thus for
+any particular d | R, the proportion of all ordered prime pairs which can occur with this divisor is
+≪k,J,ϵ X ϵ (1/d + 1/B), by counting the at most k J possible residue classes of b′ mod d per b. The
+same-prime pairs have proportion O(X ϵ /B). Average (M5), capped by the diagonal bound. For
+each d, in the term with proportion 1/d use dδ/R, and in the term with proportion 1/B use the
+diagonal bound divided by X 2 . The separate 1/(BX) term of (M5) is summed just once over each
+pair and its boundedly many root choices. For s = 1 use the diagonal bound and the proportion
+O(X ϵ /B) since then d = R > B. As τ (R) depends at most on k, J, this proves
+                                  M                   1   δ
+                                                                   
+                                      ≪ X ϵ+OD (M/k)    +   .
+                                (BX)2                BX   R
+The second strict inequality on β says ξ + (D − 1)(1 − ξ − β) > 1 + β. Equation (M1) now gives
+the saving (1 + β)/(D(D + 1)), allowing the stated losses. Letting β approach its upper bound
+gives (M).
+
+
+5    Arithmetic transforms of the two-coefficient estimate
+To use the two-coefficient estimate inside an arithmetic A- or B-process, we must know what
+becomes of the phase after the first transformation. Its restriction to one residue class has a
+convenient description in terms of its Taylor coefficients. Write q = X U , where q | mk and m is a
+squarefree product of a bounded number of marked primes. Fix one residue class modulo m. On
+its disk cp + pZp at pe ∥q, let the local phase be exp(2πiΦp (x)/pe ), with the numerator interpreted
+modulo pe . Include an arbitrary real linear twist in the sum. As in [6, §3], require that Φp (cp + t)
+be an integral power series whose coefficients modulo p, through a prescribed finite order, agree
+with
+                              Ap (1 + Bp t)v + Cp + Ep t,    Ap Bp ∈ Z× p.
+
+Initially v = k, though the constants and the disk center may vary with p. We call g available if
+every interval of length at most X gives a sum bounded by
+
+                                        (2mqX)ε mC X 1−g(U ) .                                    (D1)
+
+An implied constant depending on k, ε, the number of marks and the finite calculation is understood.
+The exponent C of m below depends only on the maximal degree and number of transforms in
+this calculation.
+
+Two coefficients on a disk. For D ≥ 3 put A = p|m pmax(1,⌈vp (q)/(D+1)⌉) and ri = q/(q, Ai ).
+                                                         Q
+
+Averaging shifts Ay, as in [16, Lemma A.9], gives a polynomial in y of degree at most D, since
+q | AD+1 . For i = D − 1, D, write its coefficient as Fi (n)/ri modulo one. At each prime dividing
+                                                                                               [i]
+ri , the Chinese remainder theorem identifies Fi (n) with a fixed unit times the coefficient Φp (n) of
+ti in Φp (n + t). The twist adds a fixed number to the linear coefficient.
+     The spacing argument of [16, Lemma A.8] rests on two local counts. For the first, observe that
+on each disk FD′ , FD−1
+                    ′         ′′
+                        and FD−1   are units in their respective local lifts: they are unit multiples of
+ [D+1]    [D]       [D+1]
+Φp     , Φp and Φp       , respectively. Thus both coefficient maps preserve the valuation of the
+difference of two arguments on the disk. In the count with rD | h = n′ − n, put c = (h, rD−1 ) for
+h ̸= 0. For every p | rD−1 /c the function
+                                       FD−1 (n + h) − FD−1 (n)
+                                                  c
+
+                                                   8
+and its derivative are units: p | h since both arguments belong to the fixed disk, and h/c is a p-adic
+unit. Each prescribed value therefore selects at most one residue class on that disk modulo the
+corresponding prime power in rD−1 /c, by Hensel’s lemma. For the remaining pairs, fixing n and
+the residue FD (n′ ) − FD (n) mod rD determines n′ mod rD uniquely on the disks. The same holds
+with n, n′ interchanged. These are precisely the two counting inputs in Lemma A.8. Its pair count
+and the critical Vinogradov mean-value argument in Lemma A.9 consequently give Corollary A.10
+on a fixed disk. In particular the available positive part of the limiting saving at degree D is
+
+                          max{0, min{1, 2U/(D + 1), D + 1 − U }}
+                                                                              (U ≥ 1).           (D2)
+                                        D(D + 1)
+
+The losses in Corollary A.10 are bounded by OD (log m/ log X), as allowed in (D1). When
+U/(D + 1) + log m/ log X ≥ 1, the positive part in (D2) is already at most (log m)/(D log X), so
+the trivial estimate suffices there.
+
+Transforming a saving. Use g(U ) = U/2 on 0 ≤ U ≤ 1. This extension, and the line 1 − U/2
+for U ≥ 1, follow by completion on a disk [6, §3]. For U ≥ 1 the continuous piecewise affine profiles
+here have
+
+            g(1) = 12 ,      − 12 ≤ a ≤ 0,     0 ≤ a + b ≤ 21   on each piece g(U ) = aU + b.    (D3)
+
+In particular H(l, w) = l g(w/l) is nondecreasing in l and is Lipschitz with constant one in each of
+l, w ≥ 0, with H(0, w) = 0. One can check this on a piece from H(l, w) = aw + bl.
+    The A-process sends a point (u, g(u)), u ≥ 1, to
+                                                                 
+                                             u + 1 − g(u), g(u)/2 .                              (D4)
+
+Indeed write U = u+b0 , b0 = 1−g(u). Use a shift modulus with local valuations max(1, ⌈b0 vp (q)/U ⌉)
+at p | m. This modulus and its gcd with q both lie between X b0 and mX b0 . In the squared
+normalized bound the diagonal costs O(mX b0 −1 ). For an off-diagonal shift indexed by h, the
+residual conductor equals q0 /(h, q0 ), where X u /m ≤ q0 ≤ X u . The normalized difference phase
+reduces locally to the derivative of the previous jet, up to a unit and an affine term, and has
+exponent v − 1. By (D3) the adjustment of q0 /(h, q0 ) costs at most m(h, q0 ). The mean of (h, q0 )
+over 1 ≤ h ≤ H0 is at most the divisor count of q0 , bounded in terms of k and the number of marks.
+This proves (D4) on taking a square root. If the shift modulus exceeds X, its factor m already
+covers the claimed gain. Completion supplies the continuation up to the first point in (D4).
+    For U > 1 the B-process supplies
+                                         U             U
+                                                                     
+                                      1 − + (U − 1)g      .                                      (D5)
+                                         2           U −1
+
+To see the dependence on the mask, set Q = lcm(q, m) and q ′ = pe ∥q, e≥2 pe , so Q/q ′ ≤ m. On a
+                                                                          Q
+
+disk at e ≥ 2 Fourier transformation restricts the dual index to a single disk on which the local
+transform has modulus pe/2 . Its phase is the stationary value Φp (x) + tx with Φ′p (x) = −t; its jet
+has power v/(v − 1), up to unit rescaling and an affine term. The quadratic Gauss factor is constant
+on the disk. For e = 1, and for mask primes absent from q, the transform of a single class is just a
+constant times a linear character. These factors are absorbed by the allowed real twist [6, proof
+of Proposition 3.3]. In the central frequency interval of length L = Q/X the normalized Fourier
+weight has size and total variation O(1/L) after removal of an endpoint phase. The same bound
+
+
+                                                      9
+holds on a dyadic shell of length L ≥ Q/X after the two endpoint exponentials are separated.
+Each shell therefore contributes at most
+
+                             (2mqX)O(ε) mC        q ′ exp{−H(log L, log q ′ )}.
+                                               p
+
+
+By (D3) it suffices to use the shortest L. Replacing Q, q ′ by q costs at most a fixed power of m.
+Substitution of q = X U now gives (D5), absorbing the logarithmic number of shells.
+    Both transforms preserve (D3) after adjoining completion and taking a maximum: (D4) has
+slope a/(2(1 − a)), and (D5) has slope a + b − 12 . The initial differencing lines in Wooley’s profile
+are obtained by at most three applications of (D4) to completion. For finitely many operations
+one starts with enough Taylor coefficients to allow a loss of one per operation as well as the final
+D + 1 coefficients. Every encountered power v is a nonconstant fractional linear function of k with
+determinant ±1. The forbidden values 0, 1, . . . , D and the poles thus exclude only finitely many k.
+For each remaining k the marked primes eventually avoid the finitely many divisors of the relevant
+rational coefficients and their denominators. Summing the final estimate over at most m disks
+completes the application to the original monomial.
+
+
+6      Taylor-step averaging on a fixed residue class
+We can now return to the prime multiplier. To obtain the saving ωD at an intermediate step of the
+arithmetic van der Corput argument, we must allow the local phases produced by both transforms.
+The essential change is to replace extraction of a root in (M2) by inversion of a function on a single
+disk. Fix one class at each prime of the mask, as in the arithmetic A- and B-processes. Each
+local phase Φp has an integral Taylor expansion on that disk. Its jet through order D + 2 agrees
+modulo p with a unit multiple of a power (1 + B0 (x − c0 ))v , up to an affine function, with B0 a
+unit. We exclude the finitely many exceptional primes from the jet construction. Also require
+v∈ / {0, 1, . . . , D + 1}. For any fixed word and D, this removes only finitely many initial degrees k,
+since the exponent of the jet is a nonconstant fractional linear function of k. An arbitrary real
+linear twist is harmless.
+    Use the parameters and the averaging identity of Section 4. Taylor coefficients and their unit
+factors are now understood prime by prime and assembled by the Chinese remainder theorem.
+                                  [D−1]
+In particular, write Gp = Φp            for the Taylor coefficient of order D − 1, and gp = G′p . Then
+ [D]
+Φp     = gp /D. The exact last-coordinate equality (M2) reads
+
+                             bD gp (n) ≡ b′D gp (n′ )    (mod pe )     (pe ∥R).
+
+The penultimate restriction (M3) applies to the CRT combination of b′D−1 Gp (n′ ) − bD−1 Gp (n),
+with fixed local unit factors. The factor h2 /(g, h2 ) used there still removes all rounding losses. It
+multiplies the common coefficient, independently of b, n. Here the subscript in gp distinguishes the
+local derivative from the integer g = AD+1 /q.
+    At each p | R partition (Z/pZ)× into at most D sets on which the D-th power map is injective.
+For example, take a transversal of its kernel and its translates by that kernel. Use the largest joint
+color class of the averaging primes b; it retains at least a D−J proportion. On the fixed input disk
+gp (n) mod p is a fixed unit. Consequently the exact equality implies b ≡ b′ (mod p) for every p | R.
+All pairs below satisfy this condition. For distinct primes put
+
+                      t = b′ /b,   d = (b − b′ , R),     s = R/d,    bn′ − b′ n = dH.             (G1)
+
+
+                                                        10
+The divisibility in (G1) follows from the local construction below. In particular d < B and s > 1,
+since R > B for large k.
+    Fix pe ∥R, omit the subscript p, and write θ = t − 1. The functions g and g ′ are units on the
+input disk. There is a unique analytic map w(x) into this disk such that
+
+                                             g(w(x)) = t−D g(x).
+
+Indeed g ′ is a unit, so the inverse power series of g at the center has integral coefficients, and the
+multiplier is 1 mod p. Moreover n′ ≡ w(n) (mod pe ). The analytic function
+                                     w(x) − tx         g(x)
+                            ψ(x) =             ≡ −x − D ′                (mod p)
+                                       t−1             g (x)
+has integral coefficients locally. These assertions follow by expanding the inverse in x − c0 and in
+the parameter θ; at θ = 0 one has w(x) = x. Its derivative is a unit: the monomial jet gives
+                                                D      v
+                             ψ ′ (x) ≡ −1 −        =−                  (mod p).
+                                               v−D    v−D
+In this computation D ≥ 3, so differentiation removes the affine part of the jet. Thus ψ is bijective
+from the input disk to one disk, with integral analytic inverse, and preserves the valuation of
+differences there.
+    If vp (θ) ≥ e, then n′ ≡ n (mod pe ), and both bn′ − b′ n and the penultimate difference are
+divisible by pe . Otherwise let j = vp (θ) < e. We have n′ − tn ≡ θψ(n) (mod pe ), proving the
+divisibility in (G1). Now put z = dH/(bθ), which is a unit multiple of H. It belongs to the image
+disk of ψ, and n ≡ n∗ = ψ −1 (z) (mod pe−j ). Define
+
+                    F (x, z) = tD−1 G(tx + θz) − G(x),             W (z) = F (n∗ , z)/θ.
+
+On these disks F/θ is an integral analytic function, as follows by expansion in θ. At the point n∗
+one has tn∗ + θz = w(n∗ ), hence Fx (n∗ , z) = 0. Taylor expansion gives
+
+                                   F (n, z) ≡ θW (z)       (mod p2e−j ).
+
+The analytic map W has unit first and second derivatives. In fact, on writing x′ = tn∗ + θz,
+stationarity gives
+
+                    W ′ (z) = tD−1 g(x′ ),       W ′′ (z) = tD−1 g ′ (x′ ) t/ψ ′ (n∗ ) + θ .
+                                                                                          
+
+
+Since p | θ, all the factors displayed as derivatives are units. After division of the penultimate
+difference by d, the relevant phase modulo p2(e−j) is thus W (z) times a unit, with z itself a unit
+multiple of H. There is one possible residue of H mod p at each p | s; the lower precision output
+for primes where vp (θ) ≥ e is discarded. For fixed H, n is determined modulo s by the inverse of
+ψ, and modulo b by (G1).
+    It remains to count H in an interval of length L = O(BX/d) whose CRT phase modulo s2
+falls within dδ of an integer. In a complete period the number is O(dδs2 + 1): at each prime the
+unit first derivative makes the local map injective on its one disk. For an incomplete period the
+proof of (M4) goes through with the same bound for each nonzero Fourier frequency. At residual
+exponent one the disk has a single residue; at higher exponent the unit second derivative gives
+the stationary-phase bound on the disk. In fact the target zero residue is absent here. Writing
+z = ψ(x) and expanding at θ = 0 gives
+
+                    W (ψ(x)) ≡ (D − 1)G − Dg 2 /g ′ = −vG/(v − D)                (mod p).
+
+                                                     11
+The final identity uses the power jet of G, whose exponent is v − D + 1. The right-hand side is a
+unit on the input disk. Alternatively, retaining the possible zero residue costs at most L/s2 + O(1),
+which is O(s), because
+                                        BXd2 ≤ B 3 X ≪ R3 .
+Indeed ξ − βD (U ) ≥ 1/3 throughout D − 1 ≤ U ≤ D: use βD (U ) ≤ (D − 2)(1 − ξ)/D, ξ ≥
+(D − 1)/(D + 1), and 2(D − 2)(D − 3) ≥ 0. The strict choice β < βD (U ) absorbs rounding losses.
+We recover exactly (M5).
+    It remains to bound the diagonal count on a disk. Since g ′ is a unit, equality of the images
+of n, n′ modulo R forces n′ ≡ n mod R. For a nonzero difference l = n′ − n, put c = (l, R2 ). If
+c = R2 , the total number of such pairs is O(X 2 /R2 ). Otherwise, at each p | R2 /c, the analytic
+function (G(n + l) − G(n))/c has both its value and its derivative units, since R | l, l/c is a unit at
+such a prime, and G′ and G′′ are units. Each allowed nonzero residue modulo R2 /c gives at most
+one class of n on the disks. There are O(X/c) possible l for each c that occurs. Summing gives the
+bound Ok,J (X + X 2 /R2 + δτ (R2 )(X + X 2 /R)) used above. Finally the proportion bound for a
+given d | R now follows just from b′ ≡ b mod d; restricting to the largest color class costs at most
+D2J . Divisor averaging gives the same ωD (U ) for this class of phases, including all the transformed
+inputs whose retained jets satisfy the indicated finite exceptions. For the original sum over units
+one adds the estimates for at most m disks, an admissible O(M/k) loss.
+
+
+7    Completing the count of close coefficient pairs
+On any fixed disk of Section 5, let D ≥ 3 be fixed and D ≤ U ≤ D + 12 . Let s be an already
+available generic disk profile satisfying (D3) and s(2) < 1/2, and put a0 = U/(D + 1), L0 = 2a0 − 1.
+The following saving is available, with a loss OD (log m/ log X) + ε:
+
+              min{1, D + 1 − U + η}
+                                    ,       η = min {L0 s(1 + 1/L0 ), (D − 2)(1 − a0 )} .         (P1)
+                    D(D + 1)
+
+Constants may depend on the finite input profile as in (D1). The increment η comes from the
+derivative relation between the two highest Taylor coefficients. After completion in both variables
+this relation confines the frequencies to a line, and we may estimate the cancellation along it.
+    Set A = p|m pmax(1,⌈vp (q)/(D+1)⌉) as before, and write
+             Q
+
+
+    J = AD+1 /q ≤ mD+1 ,        Y = X/A,    H = A/Y D ,     B = Y D−1 ,      L = A2 /X = HB.      (P2)
+
+Constant factors from integer parts have no effect. Let a = logX A = U/(D + 1) + O(logX m).
+We may assume logX m is sufficiently small in terms of D; otherwise the factor mOD (1) covers
+the assertion. Then 3/4 ≤ a < 1 − cD , H ≥ 1, and B ≤ L. Choose local representatives of the
+primitive phase numerator Φ by the Chinese remainder theorem, with the necessary unit factors at
+p | q. At p | m, p ∤ q choose any integral lift. The two highest Taylor coefficients of Φ(n + Ay)/q
+have the form
+             f (n)     g(n)
+                   ,        ,    f = Jf0 = JΦ[D] ,     g = Jg0 = JΦ[D−1] ,      g0′ = Df0 .       (P3)
+               A        A2
+These formulas mean compatible local analytic functions, reduced at the indicated moduli. The
+derivatives needed at conductor primes are units before multiplication by J.
+    Let M count the close pairs of [16, Lemma A.9], keeping only the last two coefficient conditions.
+Enlarge the interval indicator to a nonnegative smooth majorant of width O(X), equal to one on
+
+                                                  12
+the original interval. Let r be the signed residue of f (n) − f (n′ ) mod A. The first condition gives
+|r| ≤ CH. For r = 0, the diagonal and the quantity N1 of [16, Lemma A.8], with r1 = A/(A, J),
+r2 = A2 /(A2 , J) and δ ≪ B −1 , give
+                                                                   
+               M0 ≪ mOD (1) X ε X + X 2 /A2 + B −1 (X + X 2 /A) ≪ mOD (1) X 1+ε .                (P4)
+
+Indeed A2 ≥ X and B ≥ Y . The disk proof of that counting lemma uses only the valuation and
+Hensel properties established above.
+    For r ̸= 0, majorize the second condition by a constant times a normalized Fejér kernel of
+degree ⌊cB⌋, with a small absolute c > 0; its Fourier coefficients are O(B −1 ). Write Kr (b) for
+the resulting smoothed sum over n, n′ on the disk subject to f (n) − f (n′ ) = r mod A, with phase
+exp(2πib(g(n) − g(n′ ))/A2 ). For b = 0 each n gives O(J(1 + X/A)) choices for n′ , by the injectivity
+on the disk after division by J. Its contribution per r is O(JXY /B). Here Y /B = Y 2−D saves at
+least X −1/8+OD (logX m) .
+
+The Fourier line. For br ̸= 0, complete both sums modulo A2 . Each normalized Fourier weight
+is
+                                 ON (X/A2 )(1 + |h|/L)−N
+                                                         
+
+by Poisson summation. We work on |h|, |h′ | ≤ LX ε ; the tails are arbitrarily small on increasing
+N . The centering exponentials of the two weights are constant on an exact line h + h′ = constant.
+Their remaining smooth factors have bounded total variation after extracting their common size.
+Write n = u + Av in the complete transform. Summing in v mod A forces h + Dbf (u) = 0 mod A;
+the second sum similarly forces h′ − Dbf (u′ ) = 0 mod A. Consequently
+
+                                            h + h′ = −Dbr.                                       (P5)
+
+The stationary conditions initially give (P5) modulo A. But BH = L, and LX ε = o(A) for fixed
+D, so on this range (P5) is an equality of integers. Let j0 = (J, A), d = (bJ, A). Then d | h. For
+each h, the first stationary condition leaves at most d choices of u mod A on the disk. Given u, at
+most j0 choices of u′ survive the prescribed difference r. At any prime absent from q, J is divisible
+by the full local factor of A, as required for these bounds. The absolute complete coefficient is
+thus at most A2 dJ. Since d ≤ J|b| ≪ JB ≤ JL, summing over O(1 + LX ε /d) indices proves the
+uniform estimate
+                                        |Kr (b)| ≪ J 2 X 1+O(ε) .                               (P6)
+Group the nonzero b, r by (b, A) and (r, A), and put Γ = (b, A)(r, A), γ = logX Γ. Each of the at
+most τ (A)2 groups contains O(BH/Γ) pairs; τ (A) is bounded in terms of k and the number of
+marks. For γ ≥ η this count already supplies the required saving in (P6).
+
+Cancellation along the line. Suppose now that γ < η. Discard r unless j0 | r. Let r0 be
+the residue modulo A/j0 defined by (J/j0 )r0 = r/j0 mod (A/j0 ). On the support of the two
+stationary conditions in (P5), f0 (u) − f0 (u′ ) ≡ r0 mod (A/d). The omitted congruence modulo
+A/j0 is therefore imposed exactly by averaging
+
+                                     f0 (u) − f0 (u′ ) − r0
+                                                         
+                        exp 2πi ν                           ,   0 ≤ ν < d/j0 .                   (P7)
+                                             A/j0
+The stationary conditions are unchanged by this insertion, since its conductor divides A. Formula
+(P7) holds equally on any set of prime factors, by the Chinese remainder theorem. On the factors
+
+                                                    13
+on which we use it, the complete coefficient is an average of products of conjugate single-variable
+Fourier transforms of the same phase with numerator Tν = bJg0 +Aj0 νf0 modulo A2 , at frequencies
+h and h + Dbr, up to a constant of modulus one.
+   Factor A = Ac Ab into coprime factors. Assign pα ∥A to Ac exactly when α > vp (bJ) and
+α > vp (r). Prime by prime,
+
+                        Ab ≤ J(b, Ab )(r, Ab ),        dc := (bJ, Ac ) ≤ J(b, Ac ).              (P8)
+
+When pα ∥Ac and β = vp (bJ), each complete Fourier transform vanishes unless pβ | h. After
+division by pβ , the local phase has modulus p2α−β . Its jet is that of a unit multiple of g0 , since
+α > β. Stationary phase on the disk gives two factors, each of absolute value pα+β/2 , whose phases
+are the same Legendre phase evaluated at two translated arguments. Locally their arguments are
+affine functions, with the same unit slope, of w = h/dc and w + Dbr/dc . If the congruence in r
+has solutions on the disk, vp (r) ≥ vp (J) + 1: the first derivatives are integral and the two initial
+residues agree modulo p. Thus the translation has valuation vp (r) − vp (J) ≥ 1. Dividing its phase
+difference by this translation differentiates the Legendre jet modulo p. The resulting core sum in
+w has modulus
+                                     Y                             A2c
+                             Qc =        p2α−vp (b)−vp (r) =                  .                  (P9)
+                                   pα ∥A
+                                                             (b, Ac )(r, Ac )
+                                         c
+
+If the incoming power is v, the successive powers here are v − D + 1, (v − D + 1)/(v − D), and
+1/(v − D). Unit affine rescalings of the local variable preserve these jets. For any fixed nesting
+of (P1), (D4) and (D5), each operation requires only finitely many more Taylor coefficients than
+its output jet. The new map v 7→ 1/(v − D) has determinant −1. A finite composition remains
+nonconstant, so its poles and the forbidden values of the retained jets exclude only finitely many
+degrees k. For each remaining k the marked primes eventually avoid the fixed bad primes.
+    It remains to account for the primes in Ab . Both the disk condition and the prescribed difference
+factor prime by prime. We may therefore keep the two variables coupled in the local kernels at
+these primes. Write db = (bJ, Ab ), so that d = dc db . The two elementary lift counts used for (P6),
+on these prime powers alone, bound the product of the coupled kernels by A2b db J, supported on
+db | h. As a function of h on (P5) it has period A2b . Consequently on writing h = dw′ , its period
+is A2b /db . On restricting w′ to one such progression the length is N = L/(dc A2b ), up to X O(ε) ,
+and the step in the core variable is a unit at every core prime. With l = logX N, z = logX Qc ,
+(P8)–(P9) give
+
+                 l ≥ L0 − 2γ − OD (logX m),           1 − γ ≤ z − l ≤ 1 + OD (logX m).          (P10)
+
+Indeed dc A2b ≤ J 3 Γ2 since the factors in Ab and Ac are coprime. Also Qc /N = X(J, Ac )/(r, Ac )
+exactly; the definition of the core includes vp (bJ) < vp (A). For the finite input profiles used here
+s(2) < 1/2; by monotonicity η ≤ L0 s(2), so l is bounded away from zero. Apply (D1) with the
+input profile s at V = z/l > 1 to the difference phase. Allowing mOD (1) X OD (ε) , the complete
+core amplitude is A2c dc times the resulting one-dimensional sum. Multiplying by the two Fourier
+weights, summing the progression bounds and applying partial summation yields
+
+                                  |Kr (b)| ≪ mOD (1) X 1+OD (ε) N −s(z/l) .                     (P11)
+
+For the prefactor, the identity
+
+                                  (X/A2 )2 A2c dc A2b db (A2b /db ) N = X
+
+
+                                                     14
+retains the saving from the period of the coupled kernel. On an affine piece s(V ) = pV + b1 ,
+the function h(l) = l s(1 + 1/l) has slope p + b1 , between zero and 1/2 by (D3). Also |p| ≤ 1/2.
+Applying (P10) first to z − l and then to l gives the total saving of each gcd group:
+
+        γ + l s(z/l) ≥ γ + h(l) − OD (logX m) ≥ h(L0 ) − OD (logX m) ≥ η − OD (logX m).
+
+   Combining (P4), the zero frequency, the divisor tail in (P6), and (P11), and summing with
+Fourier weights O(B −1 ), gives
+
+                                  M ≪ mOD (1) X ε X + HX 1−η .
+                                                                   
+
+
+Since H = AD+1 /X D = JX U −D , substitution in |S|/X ≪ X ε (M/X 2 )1/[D(D+1)] , as in [16, Lemma
+A.9], proves (P1).
+
+
+8    The numerical certificate
+For the comparison bound 6.256096135, the initial profile uses σW through U = 10, the falling
+degree-ten line through U = 11, and zero beyond. The calculation for Theorem 1 uses the larger
+seed and the additional estimates specified below. A round keeps the current profile and adjoins
+its two transforms. On a segment g(u) = au + b, the new lines and their domains follow from
+
+                      image of the old argument u new slope and intercept
+                                                        a        b−a
+                    A         u + 1 − g(u)                   ,
+                                                    2(1 − a) 2(1 − a)
+                    B          u/(u − 1)            a + b − 12 , 1 − b.
+
+Completion fills the interval before the first image point for A, whereas B reverses the order of
+the intervals. All the segments remain rational. Once their intersections have been computed, a
+comparison at one rational interior point of each piece determines the envelope.
+    Estimate (M) is available both directly and through its extension in Section 6. At an integer
+cutoff the saving is 1/[D(D + 1)]. In taking the maximum of estimates available over different
+intervals the certificate requires a continuous, nonincreasing profile. This condition ensures that a
+step of size M has the claimed saving for every reduced denominator up to X M .
+    For D ≥ 4 and D ≤ U ≤ D + 1, a convenient infinite continuation takes the maximum of
+                               D+1−U                 2(D + 1) − U
+                                             and                     .
+                               D(D + 1)             (D + 1)2 (D + 2)
+The second line is (M) with degree D + 1. These lines intersect at
+
+                                    D2 + D + 2                         1
+                      U = (D + 1)               ,       s(U ) =               .
+                                    D2 + 2D + 2                   D2 + 2D + 2
+Using (4) on the two segments gives their combined contribution
+
+                                  1      (D2 + D + 2)(D + 1)(D + 2)
+                          TD =       log                            .                             (5)
+                                 D+1                D4
+In comparison, (3) contributes 2ΛD = 2(D + 1)−1 log(1 + 2(D + 1)/D2 ). Their exact difference
+                                                                                  !
+                               1                     D2
+                   2ΛD − TD =     log 1 +
+                              D+1         (D2 + D + 2)(D + 1)(D + 2)
+
+                                                   15
+is positive. Thus the new averaging step improves the limiting cost in every one of these conductor
+intervals.
+    The first-version calculation starts with Wooley’s profile through degree 16. We adjoin the
+estimate from Section 6 through this degree and replace the envelope by its running minimum
+from the left. Three rounds follow. Each starts with the current base and forms its envelope with
+the transforms (D4) and (D5) through depth 16. Using this envelope on the right of (P1), for
+3 ≤ D ≤ 15, we adjoin the output of (P1) to the base that entered the round and take the running
+minimum. Thus each application of (P1) draws on estimates available before the round began.
+    After these rounds we apply (D4), (D5) to depth 28 and restore the ordinary Wooley estimates
+through degree 32,768. We adjoin the direct prime-multiplier estimate through degree 32,768 and
+one final application of (P1) for 3 ≤ D < 32768 using the last established disk profile, then take
+the running minimum. The splice at U = 32768 joins the infinite continuation (5). The seed is
+u0 = 141/79, t0 = 17/79. Of the 137,468 exact finite cells, 93,606 falling cells contribute after the
+seed. We sum (5) directly for 32768 ≤ D < 50000. The exact outward enclosure for this particular
+upper-bound expression is
+
+             6.2196801874486599377242995423 ≤ C(s)
+                                                  ≤ 6.2196801874486990509421694737.
+
+Equation (1) and the upper endpoint give C ≤ 6.219680188.
+   The verifier uses only integers and fractions. To enclose log x, it extracts a power of two,
+writes y = (x − 1)/(x + 1) for the reduced argument in [1, 2], and sums the positive series
+2 j≥0 y 2j+1 /(2j + 1). The first omitted term divided by 1 − y 2 bounds the remainder. Each
+  P
+
+weighted term is rounded outwards on a grid of spacing 10−28 . The infinite tail is bounded
+analytically. For example, 0 ≤ 2/[D(D + 1)] − ΛD ≤ 4/[3D3 (D + 1)], obtained by integrating
+     d
+2 − dt log(1 + 2t + 2t2 ) from 0 to 1/D. Formula (5) then allows a further comparison with a
+convergent elementary tail. These enclosures account for truncation as well as numerical evaluation.
+   The first-version enclosure begins with the moment and representation arguments of [6], the
+mean-value and spacing estimates of [16], and the conductor estimates proved above. From these
+inputs the verifier constructs the profile and evaluates (1).
+
+
+9    The exact supporting line in the limiting profile
+Write H(V ) for the saving in the transformed phase of logarithmic conductor V in the refined
+construction of [8]. Its piecewise affine bounds enter the marked-moment recurrence of Section 2.
+The refined construction retains the Fourier estimate on stationary annuli and the modulus left
+after an arithmetic shift. We start from its outward enclosure, as distinct from the initial profile
+evaluated in Section 8. With the analytic estimates of [8], the limiting classical coefficient satisfies
+
+                                 lim sup G(k)/k ≤ 6.216216301169.
+                                  k→∞
+
+The old certified price lay between 6.2162163018144242 and 6.2162163019127078, so the change is
+a strict improvement in the underlying profile.
+    The degree-four annular Fourier cell followed by one A-process in Davidson’s refined price
+calculation has the exact equation
+
+        H(V ) ≥ g − f (V − 2),       g = 16/93,    f = 61/372,       248/125 ≤ V ≤ 124/59.
+
+
+                                                  16
+Indeed the fixed degree-four Taylor line is 3V /250. Its annular B-transform has slope and intercept
+(−61/125, 1), and its A-transform is 1/2 − 61V /372. The cited endpoints belong to the single cell
+returned by the preprint’s core_cells(2, True, critical_degree=4) which contains 2. The
+former tail used g0 = 43/250, f0 = 7/40. Keep the remainder of the certificate. Put x = U − D,
+a = 2(D + x)/(D + 1) − 1, and
+
+                                                        (g + f )a − f − x
+                                      BD (x; g, f ) =                     .
+                                                           D + g + 2f
+
+For D ≥ 385 adjoin the mixed saving (1 + BD )/(D(D + 1)) on the same interval −1 ≤ x as before,
+while BD ≥ 0. All the parameter tests from the original tail continue to hold. Indeed g < 863/5000
+and f > 3/20, so the one-multiplier support line still dominates the mixed one. When BD ≥ 0,
+x ≤ g and BD ≤ (1 + g)/384. Also a ≥ 381/385. Thus
+
+                     1 + BD  41
+            2≤1+            ≤ ,              a − BD > 2g,       1 − g > 4/5,   2g < 1 − 6/385.
+                     a − BD  20
+
+For example, x + DBD = (g + f )a − f − (g + 2f )BD is between zero and g by these same bounds.
+These inequalities verify the mixed, zero-frequency, and length constraints with strict room as in
+the original proof. On entering a new degree at D − 1 the additional line is below the preceding
+degree’s plateau, since (1 + g)/D < 2/(D − 1); at the first splice U = 384 the old certified ordinate
+also exceeds this line. At its other endpoint it rejoins the old single-multiplier cap or is covered by
+the single-multiplier line with the new parameter. More explicitly, at the zero of BD the relation
+x = (g + f )a − f and the stronger single-multiplier support imply that the single-multiplier line
+is still on its plateau. Taking the maximum with the old profile therefore yields a continuous,
+nonincreasing improvement. The seed crossing and growing-conductor bridge remain available.
+    Here is an explicit lower bound for the saving in normalized price. For D ≥ 386 the old profile
+is precisely its old mixed line on ID = [D − 41/50, D + 17/100]. To check the left endpoint, on the
+preceding degree its falling single-multiplier line is already below the next-degree mixed line at
+U = (D − 1) + 9/50. To check the right endpoint use BD (17/100; g0 , f0 ) > 0. Each is an inequality
+between rational functions; clearing denominators gives polynomials in D − 386 with nonnegative
+coefficients and positive constants. On ID , BD (x; g, f ) ≥ BD (x; g0 , f0 ), as is checked at the two
+endpoints. Both are affine and decreasing in x. Integration by parts in the original price expression
+shows that the gain on these intervals can be bounded below by integrating 2 log(snew /sold )/U 2 .
+On a given interval use log((1 + b)/(1 + c)) ≥ (b − c)/(1 + b), put the largest value of b in the
+denominator and the largest U in U 2 , and integrate the affine numerator by the midpoint rule,
+which is exact here. The resulting lower bound on the Dth increment is
+
+                                   99000(40D2 + 37286D + 5499)
+                  RD =                                                     .
+                         (100D + 17)2 (500D + 261)(9300D2 + 23176D + 2501)
+
+Direct integer addition, rounding each summand down, gives
+                            200000
+                    10−27
+                             X
+                                     ⌊1027 RD ⌋ = 0.000000000743887279515002276.
+                            D=386
+
+Subtracting this from the original certified upper endpoint gives 6.2162163011688204378108368917.
+The calculation counts only these tail intervals. It also raises the old finite prefix at U = 384.5,
+where even the change of height alone raises the ordinate by more than 7.43 10−13 .
+
+
+                                                        17
+10     Thirty seventh powers
+Wooley proved G(7) ≤ 31 in [15]. We use the even moments of Vaughan and Wooley [12, §9] to
+obtain the full moment bound µ(83/4) ≤ 14.2715994993. Two shortenings then give a minor-arc
+estimate for one ordinary and twenty-nine marked variables.
+    Put e(t) = exp(2πit) and A(X, R) = {n ≤ X : p | n ⇒ p ≤ R}. For each completely
+multiplicative χ with |χ| ≤ 1, put
+                                                      X
+                                 fχ (α; X, R) =                 χ(n)e(αn7 ).
+                                                    n∈A(X,R)
+
+
+A uniform permissible exponent means that 01 |fχ |s ≪ϵ X µ(s)+ϵ for all these twists and all
+                                                      R
+
+R ≤ X η(ϵ) . Full-circle even moments of the ordinary smooth sum give the same initial bounds for
+this family by expansion and positivity. Hölder interpolation is also uniform.
+
+10.1    The real first step with multiplicative twists
+We explain how to use the real first step of [13, Lemmas 2.2, 2.3 and 3.3]. Form the first pair in
+|fχ |2 |fχ |s−2 . A common divisor d contributes the scalar |χ(d)|2 . In the large-gcd case, Möbius
+inversion as in (2.12)–(2.13) gives two sums at scale P/c, c > D. Hölder and the uniform sth
+exponent bound the contribution by
+
+                                                          c−2µ(s)/s .
+                                                    X
+                                         P µ(s)+ϵ
+                                                    c>D
+
+For µ(s) > s/2 this gives a strict saving upon choosing D = P δ . When P/c is below P ξ , a trivial
+bound costs P Os (ξ) ; choose ξ after δ, and the smoothness parameter after ξ. This also justifies
+use ofR permissible exponents at all shorter scales. The part with the second root at most M costs
+P M |fχ |s−2 .
+    In the remaining case the canonical smooth factorization w = uv in (2.17)–(2.19) gives a scalar
+χ(u) and the common shortened sequence χ(v). Möbius extraction of the additional divisor e of
+both variables gives the scalar |χ(e)|2 . All these scalars are bounded by one. The u-coprime sum in
+Lemma 2.2 obeys the same bound after inserting a|(n,u) µ(a), since n = an′ extracts χ(a). Hölder
+                                                     P
+
+thus gives the three factors (2.23)–(2.26) with uniform estimates. The variable upper endpoint of
+the shortened sum is a maximum of initial partial sums of a single sequence for each fixed d, e, π.
+The maximal inequality in Lemma 3.2 is uniform in the Fourier coefficients. On a fibre of u7 ,
+averaging the squared modulus of the coprime sum gives a sum of nonnegative squared norms
+over the unit seventh-power classes. Each has at most Oϵ (uϵ ) unit preimages. Cauchy’s inequality
+within the class yields the diagonal and the off-diagonal kernel Kχ of (3.13)–(3.15) with weights
+χ(x)χ(y) in the latter.
+    Here the dependence on the moving endpoint can be removed even inside the mixed integral. If
+Q is the maximal endpoint, DQ (β) = Rmin(⌊Q⌋ + 1, (2∥β∥)−1 ), then Fourier inversion of an interval
+bounds the maximal partial sum by 01 DQ (β)|fχ,β (α)| dβ, where fχ,β = n∈A(Q,R′ ) χ(n)e(αn7 +
+                                                                             P
+
+βn), with the smoothness cutoff R′ of that step. Jensen’s inequality followed by expansion and
+orthogonality gives
+                  Z 1                                 Z 1
+                        |Kχ |2 feχ2w ≪w (log(2Q))2w           |K1 (α)|2 |f1 (α; Q, R′ )|2w dα.
+                   0                                      0
+
+
+
+
+                                                     18
+Indeed, for each fixed β each summand in the expanded integral has absolute value at most one,
+and its frequency equation is the ordinary unweighted equation. This is the whole-circle positive
+count to which one may apply subsequent unweighted differencing or major/minor-arc estimates.
+   Here is the recursion for all the rows used below. The real first differencing step has parameter
+t = 1. Write u for its moment order, J for its depth, and b1 for its initial even mixed order. Put
+              i
+              X
+       Si =         ϕm ,     qi = 1 − Si ,    hi = i − 6Si ,        bi = b1 − 2(i − 1)   (1 ≤ i < J).
+              m=1
+
+Thus P qi is the scale of the shortened smooth sum, while P hi is the exponentiated size of the
+product of all the shift ranges and multiplier ranges at level i. Set p = bJ−1 . The even mixed mean
+after the first step has nonnegative unweighted solution count as a majorant, by orthogonality. For
+this mean one uses the classical efficient differencing inequality of Vaughan and Wooley, Further
+improvements in Waring’s problem, IV, Lemma 2.2, using the squared mixed factor of [12, proof of
+Lemma 2.2, (2.9)]. At the last level the second and fourth moments of the auxiliary sum have
+exponents K1 = 1 + hJ and K2 = 2 + 3hJ . The parameters of each row satisfy case (Ib) of [12,
+Theorem 3.4] as verified below.
+    For the stated c set a = 2(1 − c) − 1/2, b = 1/2 − (1 − c). The identities a + b + c = 1 and
+2a + 4b = 1, with nonnegative weights, give the upper exponent
+
+                                        T = aK1 + bK2 + cqJ µ(p/c)
+
+by Hölder’s inequality. For Di (w) = 1 + hi−1 + ϕi + qi µ(w), start at YJ = max{T, DJ (p)}. Working
+backwards from i = J − 1 to i = 2, set
+
+                                         qi µ(2bi−1 − bi ) + hi + (bi − 1)ϕi+1 + Yi+1
+                                                                                        
+                    Yi = max Di (bi−1 ),                                                     .
+                                                                2
+Here Di is the diagonal term and the second branch follows by Cauchy’s inequality on the remaining
+terms. The resulting output bound at order u is the maximum of
+
+                           1 + ϕ1 + µ(u − 2),     1 + q1 µ(u − 2) + (u − 2)ϕ1 ,
+                                   1
+                       (u − 3)ϕ1 + 2 {h1 + (b1 − 1)ϕ2 + Y2 + q1 µ(2(u − 2) − b1 )}.
+
+In particular, the first exceptional branch is explicitly retained. In these formulas all real inputs
+are bounded by Hölder interpolation between previously established exponents. Rows with the
+same round number may be evaluated independently.
+
+The divisor in the real first step. We verify the off-diagonal term in Wooley, Breaking
+classical convexity in Waring’s problem, (3.2)–(3.5), with s = u and t = 1. Its weight, including
+the outer power of M1 , is
+
+                              M1u−3
+                                      X X       X
+                                                       d 2−u/2 e u/2−1 T1 (d, π, e).
+                                      d≤D π≤R e≤P/M1
+
+
+The separate diagonal term is covered by his (3.14)–(3.15). Write M1 = P ϕ1 , D = P γ , R ≤ P η ,
+Y = P/(de), and A1 = M1 /d. Every summand of his off-diagonal sum K has m ∈ (A1 , A1 R], m
+smooth, and 1 ≤ y < x ≤ Y , m7 | x − y. Thus K vanishes unless Y > A71 . The shortened smooth
+sum has length Y /A1 .
+
+
+                                                       19
+     At fixed d, π, e, apply Cauchy’s inequality with smooth moment orders v = 2(u − 2) − b1 and
+b1 . The former is bounded at length Y /A1 by Wooley’s Lemma 3.2, also for the twists under
+consideration. For the latter, the integral involves |K|2 and the even power b1 of a shortened
+smooth sum. The maximum over the upper cut-off can be removed by Fourier completion at a
+logarithmic cost. Orthogonality in this even mixed mean permits one to take absolute values of all
+coefficients in the solution count. Put z = x + y and h = (x − y)/m7 . Then
+
+                    27 m−7 (x7 − y 7 ) = Ψ1 (z; h; m),        z ≤ 2Y,   1 ≤ h ≤ Y /A71 .
+
+Multiplying the equation by 27 doubles each of its smooth variables. They remain smooth.
+Dropping the resulting support restrictions and the coprimality and parity conditions now gives
+the standard even mixed count at base X = 2Y , first modulus A1 and shortened length X/A1 .
+Indeed A1 < m ≤ A1 R, precisely the modulus range in Vaughan–Wooley IV, (2.1). Their proof of
+Lemma 2.2, in particular the step (2.9), bounds this squared mixed mean by the indicated diagonal
+and next-level terms. Choose each later modulus Ai = X ϕi , 2 ≤ i ≤ J.
+   First put d = 1 and write β = logP (P/e). Up to constants, the modulus exponents to base P
+become ψ1 = ϕ1 , ψi = βϕi for i ≥ 2, with β0 = 7ϕ1 ≤ β ≤ 1. In the preceding recursion use
+                                 X
+                          Sj =         ψi ,   qj = β − Sj ,      hj = jβ − 6Sj ,
+                                 i≤j
+
+             K1 = β + hJ ,       K2 = 2β + 3hJ ,         Dj (w) = β + hj−1 + ψj + qj µ(w),
+
+and use ψi for ϕi in all mixed branches. Write Y2 (β) for the resulting backward recursion. A
+complete dyadic e-interval, including the number of its members and their weights, costs at most
+P sup C(β)+ϵ , taking the supremum over that interval, where
+
+              C(β) = (1 − β)u/2 + (u − 3)ϕ1 + 21 {h1 + (b1 − 1)ψ2 + Y2 (β) + q1 µ(v)}.
+
+Every term before a maximum is affine in β, or a nonnegative sum of an affine function and an
+earlier maximum. Hence C is convex. The verifier checks the Vaughan–Wooley hypotheses and
+evaluates the bound at both endpoints. For each auxiliary moment with positive weight, 1 ≤ ℓ ≤ 2
+and 1 ≤ J ≤ 6 − ℓ. It checks (Ib) in the geometry (α), (β) or 3SJ ≤ β, as appropriate, and either
+J ≤ 1 + ⌊(7 − J − ℓ + 1)/2⌋ or
+
+                               Si + 7(ψi−1 + ψi ) ≤ 2β          (3 ≤ i ≤ J).
+
+These are affine inequalities in β. If increasing auxiliary excesses are specified, the trivial permissible
+exponents 2r give increasing differences r, whose values do not enter (Ib).
+    Finally put ρ = logP d. In the actual parameters logP X = β − ρ + O(1/ log P ) and logP A1 =
+ϕ1 − ρ. Nonemptiness gives the exact condition β > 7ϕ1 − 6ρ. Consequently the logarithms of all
+the ranges above differ by O(γ + 1/ log P ) from their values at max(β, β0 ). The bound A1 ≤ X 1/7
+follows directly from nonemptiness, including at this endpoint. The strict ordering and the slack
+in (iii) persist for sufficiently small γ. Uniformity can be seen by rounding logX A1 down on a
+fixed mesh of width δ, retaining all later exponents ϕi . Replacing R by RX δ covers the original
+modulus interval. The shift and smooth-variable ranges increase, so the same even count is an
+upper bound. The finite mesh costs O(δ) in the exponent, and η, δ can be taken small enough for
+each inherited smooth mean. The sums over d, π cost at most P γ+η , since 2 − u/2 < 0, and only
+O(log P ) dyadic e-intervals occur. This proves the row estimate with Ou (γ) + ϵ in its exponent.
+Wooley’s contraction (4.4)–(4.8), with γ fixed first and then made arbitrarily small, gives the
+claimed permissible output.
+
+                                                    20
+10.2    A certificate from the Vaughan–Wooley even moments
+The fractional input is obtained from the printed even exponents of R. C. Vaughan and T. D. Wooley,
+Further improvements in Waring’s problem, IV: higher powers, Acta Arith. 94 (2000), 203–285,
+§9. Start with µ(0) = 0, µ(2) = 1, µ(4) = 2 and µ(2s) = λs from their seventh-power table for
+3 ≤ s ≤ 16. For example, λ10 = 13.6055676 and λ12 = 17.2932208. Orthogonality transfers these
+initial bounds to completely multiplicatively twisted smooth sums.
+    With the same normalization and recursion as above, ten successive rounds use respectively
+
+                               27, 39, 39, 38, 39, 39, 34, 24, 10, 1
+
+rational parameter rows. At every row the first differencing parameter is t = 1. The depth is 2, 3
+or 4, and the two auxiliary moments have orders 2 and 4. Each round uses the convex envelope
+from the end of the preceding round. The verifier checks Theorem 3.4(Ib) of Vaughan and Wooley
+at both ends of the divisor-scale interval, and inserts the larger of the two resulting off-diagonal
+exponents before taking any new convex envelope. All stage outputs are rounded upwards on the
+10−10 grid.
+    The final bound is
+                   142715994993
+       µ(83/4) ≤                = 14.2715994993,             µ(83/4) − (83/4 − 7) ≤ 0.5215994993.
+                   10000000000
+Together with the full twenty-fourth moment from the same Vaughan–Wooley table, this is sufficient
+in the height calculation below. The ten rounds use 290 witnesses. Their complete data are in
+vw2000_rows.json. The ancillary file certificates/seventh/verify_vw2000.py replays these
+computations.
+
+10.3    A fixed family of marked roots
+Fix the initial root scale P and a sufficiently small η > 0. Choose J disjoint prime windows with
+exponents in (η/2, η) so that for all choices pj in them,
+                                                  J
+                                                  Y
+                                      P 1−η/3 <         pj < P 1−η/4 .
+                                                  j=1
+
+For example take a sufficiently large J with (1 − 7η/24)/J ∈ (η/2, η), choose distinct centers near
+that number having their sum 1 − 7η/24, and choose small fixed positive widths. Let w be smooth
+with compact support in (0, ∞); take w ≥ 0 positive on an interval for the representative sum.
+Restrict the window primes to p ≡ 3 (mod 4) and p ≡ 2 (mod ℓ) for each odd prime ℓ dividing
+a stationary exponent or residual odd degree in the rational conductor tests of [8]. The Chinese
+remainder theorem and the prime number theorem in progressions give positive reciprocal mass
+in every fixed window. Use every positive root x with coefficient w(x/P ) and exactly one prime
+factor, counted with multiplicity, in each window. The residual integer x/(p1 · · · pJ ) is O(P η/3 ), so
+contains no window prime. It ranges over an interval of length comparable to P/ pj ≫ P η/4 .
+                                                                                          Q
+
+The sum has mass ≍ P by summing these unrestricted cofactors and the reciprocal prime sums
+in the fixed windows. For every fixed major-arc modulus all window primes are eventually units.
+The ordinary cofactor Poisson estimate thus gives the same complete-sum kernel as in the marked
+                                                                   Q
+construction; the smooth weight on the cofactor is exactly w(z/(P/ pj )). In the standard uniform
+polylogarithmic major-arc range the cofactor length still exceeds a fixed power of P .
+
+
+                                                   21
+    If some labelled primes have been fixed and removed, let m be their product, Y = P/m, and
+I be the set of remaining windows. The child coefficient at n is w(n/Y ) times the indicator of
+exactly one occurrence in each j ∈ I and zero occurrences in the removed windows. All prime
+factors of n are at most P η . Additional coprimality masks p ∤ n can be imposed by setting the
+twist to zero at those primes. Indicator extraction is exact. If z ∈ TI and χz (p) = zj on permitted
+primes in window j ∈ I, is zero on disallowed primes in those windows, on forbidden primes and
+removed windows, and is one at the remaining primes, then
+                                
+                 Z         Y
+                              zj  χz (n) dz = 1{all the count and coprimality restrictions on n} .
+                  TI   j∈I
+
+Disjointness and unique factorization justify this identity for each n. Thus Minkowski transfers
+the uniform sth moment, s ≥ 1, to this child with no cost from the projection. Partial summation
+removes w(n/Y ) with a constant bounded by its total variation and supremum. For Y ≥ P γ one
+uses P η ≤ Y η/γ , choosing η after γ and every required moment tolerance. At smaller states use
+the usual initial-scale trivial loss. Grouping the remaining windows consecutively reaches each
+prescribed block length with overshoot O(η/γ) in relative logarithmic units. The possible gap from
+the last cofactor is O(η/γ) as well. The strict conductor margins and the finite choice of block
+cutoffs permit these errors. Fixing any further subset of labels in the bad-fibre inclusion–exclusion
+leaves a child of exactly the same form. This proves the required heredity on the rational circle,
+including at nonintegral terminal orders, for this one choice of positive representation weights.
+
+10.4    An amplitude cover for thirty seventh powers
+Let P denote the root scale. Throughout this subsection F is the sum with the nonnegative marked
+coefficients above, and f is the ordinary sum with a smooth weight dominating those coefficients.
+On the broad ordinary minor arcs m∗ we use
+                                                Z
+                                                      |f |56 ≪ϵ P 48+ϵ .
+                                                 m∗
+
+For an amplitude y with 0 ≤ y ≤ 1, write Ey for a dyadic band |F | ≍ P 1−y . Fixed factors in the
+definition of the band are harmless.
+
+Successive fibre estimates at a fixed amplitude. Consider a sequence (Mi , zi )1≤i≤d , put
+Li = Mi − 10−6 , and assume the rational marked-modulus conductor criterion of [8] holds at each
+stage with a strict saving above 2zi . For a uniform terminal moment bound Uh (Y ) ≪ Y h−7+D P ϵ ,
+h ≥ 7, define
+                                 d
+                                 Y                                         Y
+                           C=        (1 − Li /7),        ymax = min zi         (1 − Mj /7).
+                                                                 1≤i≤d
+                                 i=1                                       j<i
+
+An empty product is one and an empty sequence permits ymax = 1. Then for 0 ≤ y ≤ ymax the
+marked-fibre argument gives
+
+                            |Ey | ≪ P −7+B(y)+ϵ ,           B(y) = (h + 2d)y + CD.                     (*)
+
+Here and below ϵ includes a tolerance on the original scale that can be chosen arbitrarily small
+before fixing the windows.
+
+
+                                                           22
+   For the truncation detail in (*), integrate the moment of order r = h + 2d on |FY | ≥ Y /W . In
+the exact decomposition FY = m Fm (m7 α) we have m 1/m = O(1) and Y L1 /7 ≤ m ≤ Y M1 /7 .
+                                 P                     P
+
+Children of size less than c(Y /m)/W sum to at most Y /(2W ) on choosing a sufficiently small fixed
+c. Weighted Hölder therefore bounds the parent moment on the good points by a constant times
+                       X              Z
+                                r−3
+                            m                |FY |2 |Fm (m7 α)|r−2 1|Fm (m7 α)|≥c(Y /m)/W dα.
+                        m             good
+
+The dyadic sum of |FY |2 on each relevant m7 -fibre is O(Y 2 P ϵ ). Changing variables supplies
+m−7 per preimage. The child’s truncated moment is available at relative height at Q most y/(1 −
+                                                                      ϵ  r−7       D i>1 (1−Li /7)
+M1 /7) + O(1/ log P ). Induction over the remaining steps gives O(P Y        (Y /m)                )
+times m−1 , as required. On bad points the usual marked inclusion–exclusion chooses a nonempty
+partial product a with child size ≫ Y /W . At scale Y /a its relative height is at most (log W −
+log a)/ log(Y /a) + O(1/ log P ) ≤ log W/ log Y + O(1/ log P ). The same-order induction on the
+number of remaining marks applies, since its summation costs at most a constant times a a7−r ,
+                                                                                         P
+
+which converges at all used orders. The bottom-scale loss is paid on the original scale as in the
+marked shortening argument. The uniform positive conductor margin allows all fixed factors in
+these truncations.
+
+Interpolation to one physical split. For an integer t between 1 and 30, Hölder on Ey ∩ m∗ ,
+the ordinary 56th moment, and (*) give
+                                                                          t                    t
+         Z                                                                                     
+                   |f |t |F |30−t ≪ P 23−gt (y)+ϵ ,           gt (y) =      + (30 − t)y − 1 −    B(y).
+          Ey ∩m∗                                                         56                   56
+
+The seventeen closed intervals of the certificate cover [0, 1]. Use t = 15 up to 1923177/50000000 =
+0.03846354 and t = 1 on the remaining sixteen intervals. The first sixteen use the terminal h = 83/4
+with µ(h) = 14.2715995, rounded upwards. The last begins at y = 0.0516095839 and uses the full
+even moment µ(24) = 17.2932208. The 20 conductor pairs satisfy the strict test σ = 2z + 10−10
+through 62 rational links from the double-completion estimates of [8]. The gain is affine on each
+assigned interval. Substitution at their endpoints gives
+                                                     5929862850588488729
+                    min min gt (y)/t =                                      > 2.8 · 10−7 .
+                    rows    y                    21046480000000000000000000
+The file certificates/seventh/old_seed_global.json supplies all the endpoint and conductor
+witnesses. For |F | ≤ 1 the mixed (1, 29) integral Ris trivially O(P ).
+   To pass to one fixed representation,   put U = |F |30 . Full-circle orthogonality and the positive
+                                     29
+                              R
+ordinary envelope give U ≤ |f ||F | (replace one marked slot in the counted solutions). On the
+ordinary major arcs the ordinary 30th moment is O(P 23 ), so Hölder bounds the contribution by
+O(P 23/30 U 29/30 ). On a minor-arc cell with exponent t, Hölder gives the bound
+                                             Z                        !1/t
+                                                          t    30−t
+                                                       |f | |F |             U 1−1/t .
+                                              Ey ∩m∗
+
+After division by P 23 , these estimates, with the strict gain and only O(log P ) dyadic cells, imply
+U ≪ P 23 by absorption. Substitution of this bound back into the last display gives a strict power
+saving on m∗ for the single physical product f F 29 . The annular pruning uses ordinary moment
+order 30 > 14 and the sharp marked order 30. The marked major-arc lower bound thus applies
+with one ordinary and twenty-nine marked roots.
+
+                                                              23
+10.5    Positivity on the major arcs
+Write P = N 1/7 . Choose the root weight positive near 30−1/7 and its ordinary envelope smooth,
+nonnegative, supported away from zero and at least as large. Then the real singular integral for the
+product f F 29 is positive by the change of variable in one coordinate near the point with all thirty
+equal. For a fixed modulus q, all marked primes exceed q once P is large. Poisson summation on
+the unrestricted cofactor of each marked root gives the ordinary complete sum at a/q and the
+same archimedean weight for every tuple of prime factors. Its normalization is multiplied by the
+sum of the reciprocals of their products, bounded above and below by positive constants. The
+error tends to zero after normalization on every fixed major-arc core, since all cofactor ranges have
+positive power length. For the outer part of the broad arcs the ordinary pruning estimate in [8]
+and |F |30 ≪ P 23 give, for some τ > 0,
+     R
+
+                                   Z
+                                                |f F 29 | ≪ U −τ /30 P 23 .
+                                    M∗ \M(U )
+
+Here the core consists of q(1 + P 7 |α − a/q|) ≤ U . Take U large and fixed before letting P tend to
+infinity.
+    For completeness, every target has a primitive local solution. For p =    ̸ 7, the set of seventh
+powers including zero in Fp has at least 1 + (p − 1)/7 elements. Cauchy–Davenport covers the field
+with seven summands. Preassign a further unit root equal to 1, then lift it by Hensel’s lemma. At
+p = 7, every class mod 49 has a signed integer representative of magnitude at most 24, hence is a
+sum of at most 24 copies of 17 or (−1)7 . For the zero class use a cancelling pair. A unit coordinate
+can be varied by 7j t, j ≥ 1, to change the next seventh-power digit by 7j+1 t times a unit. This
+gives solutions at all higher levels, with a uniform positive local density. Extra coordinates can be
+set to zero in the initial congruences. At large primes the usual complete-sum estimates at thirty
+summands give an absolutely summable error from 1 in the local factors, uniformly in N ; see the
+local-to-global argument of [8]. The singular series is thus bounded below uniformly. The main
+term is ≫ P 23 , the pruned annulus can be made smaller than half that amount, and the minor
+arcs save a fixed power of P . The Fourier coefficient of f F 29 at N is positive for every sufficiently
+large N . Its support consists of sums of thirty positive seventh powers.
+
+
+11     Finite-degree bounds
+At fixed degree the proof uses the distribution of local conductor orders. Write θe for the sum of
+logX p over marked primes with order e in q. Pad with order-zero mass to give total θ = M/k.
+            P
+Then U = eθe . A prime of conductor order zero imposes only a unit mask. Inclusion–exclusion
+leaves progressions with steps coprime to the active conductor. On each progression the leading
+local jets are changed by an invertible affine substitution. Using X as an upper box length in
+the unnormalized Weyl and Taylor estimates therefore costs no additional exponent. The same
+argument removes inactive translated masks after differencing. Thus the step exponents for Taylor
+degree D are se = ⌈e/(D + 1)⌉, including s0 = 0. The denominator Ri of coefficient D + 1 − i has
+logarithm                             X
+                                 ri =     θe (e − (D + 1 − i)se )+ .
+                                         e
+
+At a fixed U , a lower convex hull on the e-axis gives the worst value of each affine conductor test
+over the admissible distributions. The interval union is checked with rational endpoints. The
+diagonal term in the two-coefficient test requires D(D + 1)σ ≤ 1.
+
+
+                                                     24
+    Condition on equality of the first i − 1 Taylor coefficients. There are O(1 + δi Ri /Ri−1 ) allowable
+differences of coefficient i, with R0 = 1 and δi ≍ Y −(D+1−i) . For one fixed difference, Cauchy’s
+inequality on coefficient-cell occupancies bounds the translated correlation by the exact-coincidence
+correlation. The windows in the lower coordinates may increase by fixed factors. The result
+replaces the factor 1 + X/Y D in the two-coefficient estimate by 1 + R1 /Y D . The same argument
+can be iterated. The normalized exact-top count after j equalities and one more near-coefficient
+has the bound                                                        !
+                                    −1     −1            Rj+1      1
+                                  X + Rj+1 + δj+1              +       .
+                                                         XRj2     Rj
+This is the valuation and Hensel estimate of [16, Lemma A.8] with the root difference divisible
+by Rj . Coloring the initial residues for the finitely many power maps gives the needed valuation
+conditions with bounded multiplicity.
+    We also use Taylor tests after arithmetic A steps in the monomial phase. Their adjacent-
+order differences are verified to preserve length gaps and to lose at most the logarithmic weight
+of one prime per unit drop in its conductor order. The average incidental gcd then pays for
+the drops. At amplitude X 1−v the marked-moment bounds have the forms Eh + (h − r)v and
+(1 − L/k)Eh + (h + 2 − r)v. The latter is used only where the conductor test saves more than 2v.
+The verifier checks a rational cover of all amplitude levels.
+
+11.1    Fourier completion at fixed degree
+Finite shifts can also enclose a Fourier transformation. For i outer differences and j ≥ 1 dual
+differences, separate the primes of conductor order at most i + j + 1. Writing that cutoff as e0 ,
+their total conductor weight b satisfies
+
+                                0 ≤ b ≤ min(U, e0 (M − U )/(k − e0 )).
+
+A sum over their conductor cosets leaves normalized length L = 1 − b and conductor U − b in units
+of log X. The remaining radical has weight at most M/k − b/e0 . The inequality follows from the
+order distribution by using e (k − e)θe = M − U . At the surviving primes the available valuations
+                             P
+
+suffice to put one factor into each shift and leave two for the terminal quadratic estimate.
+    When the chosen outer shifts have total exponent C0 , the first completion sees conductor
+P1 = U − b − C0 . Its dual length exponent is Y1 = P1 − L. If the desired saving before this use of B
+is 2i σ, choose a dual saving ω1 > 2i σ − L + P1 /2. A shift at step h of the next group has exponent
+at most Y1 − 2h ω1 and at least the surviving radical weight. An intermediate group with total
+exponent C1 therefore leaves conductor P1 − C1 . Its next dual length after completion is L − C1 .
+At the terminal stage use the quadratic bound with normalized saving at least min(Q/2, L∗ − Q/2)
+at conductor exponent Q and length exponent L∗ . Compare the total shifts with the available
+valuation budget. These conditions are affine in the chosen shift totals, conductor and dual heights.
+The program eliminates the shift totals and tests the extremes of the interval for b.
+    To handle all stationary roots at a prime, label the boundedly many roots within each dual
+residue class. Each arithmetic shift contains the radical, so the label stays fixed during the difference.
+On a subsequent stationary branch the derivative at a fixed frequency is a nonzero power of the
+original stationary root modulo p. Thus there are boundedly many stationary residues, even when
+the residue weights are arbitrary and bounded. This gives the square-root bound at every terminal
+exponent at least two. An incidental exponent one contributes a bounded coefficient of period
+p. The valuation calculation in the companion file certificates/notes/finite-dual.md checks
+
+
+                                                   25
+that the cumulative cost of a dropped valuation is at most one power of p. The divisor average
+therefore pays for it before taking the squares and roots.
+    For some classical witnesses the rational marked primes come from a single fixed residue class.
+Take p ≡ 3 mod 4 and p ≡ 2 mod ℓ for each odd prime ℓ dividing an exponent of a stationary power
+map used by the finite list of words. Then the power maps are injective on each square coset. In
+exponent one the complete sum on such a branch becomes an additive character sum of λsB + µsA
+                                                ̸ 0, and λ =
+over that coset. The two powers are distinct, B =          ̸ 0. Writing s as a fixed constant times
+a square gives the usual square-root bound for a rational function of bounded degree. Only one
+terminal valuation now needs to be reserved. The inputs to B itself still retain two nominal powers
+because each B is followed by an A step. The prime number theorem in arithmetic progressions
+gives the required prime windows for the classical argument. This refinement is used with the
+marked family, whose cofactor still supplies the major-arc residue classes.
+
+11.2    Removing conductor primes during the outer shifts
+The outer arithmetic differences can remove the low-order primes. Use i ≥ 1 outer and j ≥ 1 inner
+shifts and reserve one terminal valuation. Write e0 = i + j and θ = M/k. Keep the primes of
+highest conductor order among those above e0 , up to radical weight h ≤ θ. Their mean order is at
+least U/θ when there are enough such primes. Otherwise keep all of them. The cost of removing
+the other primes and giving each survivor i shift factors is at most
+
+                                     max(e0 θ, kθ − (k − i)h).
+
+Each outer shift needs compulsory weight at most θ. If its maximum exponent 1 − 2u σ exceeds θ
+for u ≤ i, distribute the remaining factors over the unused capacities. The inner shifts and final
+reserve determine how much conductor to leave on the survivors. The total outer shift exponent
+C0 gives first Fourier conductor U − C0 in length exponent 1.
+    Resolving inactive residue restrictions by inclusion–exclusion may reduce a summand’s length
+from X to Z. The dual weight then has scale q/Z. Cover it by translated boxes at scale q/X. The
+additional factor O(X/Z) cancels Z/X from the Poisson prefactor. The divisor average handles
+unintended conductor reductions during the shifts.
+    For the nonic certificate the useful conductor sizes are close to M = 3. At M = 3, two outside
+shifts can use a total exponent near 31/20. At U = 3 the dual conductor exponent is near 29/20
+and its length exponent is near 9/20. Two inside shifts give the limiting saving σ = 3/40 in the
+original sum. The finite witness uses strict margins and covers every relevant conductor. The finite
+certificates give rational endpoint choices for the added intervals. Affine interpolation gives the
+choices inside each interval.
+    The removal step can also precede two Fourier transformations. If the intermediate arithmetic
+group spends exponent C1 , the second Fourier conductor has exponent P1 − C1 and the second
+dual length has exponent L − C1 . At each retained prime one reserves a valuation for every shift
+and one for the terminal residue estimate. Thus the following group of shifts guarantees a nominal
+exponent at least two on input to either Fourier step. For incidental exponents one and zero, the
+one-digit completion and subsequent residue weight give a loss at most (E − e)/2 at a nominal
+exponent E and actual exponent e. The next group’s loss is taken to the 2−j power after j ≥ 1
+shifts. In this backwards calculation the cost of decreasing an actual valuation by one is at most
+1/2 + 2−j ≤ 1. The divisor average pays for every such decrease.
+    At degree twelve the allocation of four ordinary and 58 marked roots has sharp marked order
+
+
+
+                                                26
+C = 62. The trace proves
+                                          1092619269833
+                               E1131/19 ≤                   < 1/38.
+                                         41800000000000
+                                            2460243389
+The ordinary minor-arc saving is at least 14300000000000 , and the annular order is 62. This gives
+G(12) ≤ 62 and almost-all order 31 for primitive locally admissible targets.
+   For w = k(k + 1), the ordinary minor-arc wth moment gives a power saving with a ordinary
+and b marked roots if
+                                 a          a
+                                             
+                                    − 1−        Ebw/(w−a) > 0.
+                                 w          w
+An even marked moment of order C > b is sharp once C − u − (w − C)Eu > 0 for a prior order
+u with u(w − 1) ≤ w(C − 1). Replace one signed factor by the ordinary envelope, then apply
+Hölder on the minor arcs with the orders w, u, C. The displayed restriction makes all three weights
+nonnegative. The ordinary Cth moment handles the broad major arcs. The ordinary exponent
+on the broad major annulus is aC/(C − b) > k + 2, as in [9, 6]. For intermediate degrees the
+representations have a + b ≥ 4k, sufficient for the primitive local conditions. Applying Bessel’s
+inequality to the corresponding kernel gives the almost-all order ⌈a/2⌉ + ⌈b/2⌉ on locally admissible
+targets.
+    For eighth powers take six ordinary roots and 31 marked roots. At w = 72 the interpolated
+order is r = 372/11. The rational enclosure gives
+                        9648863279079         6  66     1351136720921
+                Er ≤                   ,        − Er ≥                 > 0.
+                       121000000000000        72 72    132000000000000
+At u = 504/17 the margin in 38 − u − 34Eu is at least 918501489/85000000000. Thus C = 38 is a
+sharp marked moment. The annular order is 228/7 > 10, and 37 ≥ 4k. The resulting representation
+has 6 + 31 = 37 summands. Wooley obtains the same count in [17, Appendix C]. The independent
+number-field argument in [8] gives 38. For the tested field allocations of 37 roots the largest
+recorded margin was about −0.01909; this numerical observation leaves the uniform 37-summand
+question open.
+
+11.3    Using full-smooth factors in the final minor-arc estimate
+Let S be the full upper-smooth sum and F the marked sum. At an even full-smooth order v,
+choose τ = (k − 2Evsm )/v 2 > 0. A second even order t > k + 1 and the proof of [4, Theorem 3.3]
+give sup |S| ≪ P 1−ρ+ϵ outside M(P 1−ρ/(2τ ) R) when
+                                                  −1
+                                       1 + Etsm                 1      ρ
+                                  
+                         0<ρ< t+                        ,         <1−    < 1.
+                                          2τ                    2     2τ
+The smoothness bound R may be chosen so that these major arcs lie inside the broad ordinary arcs
+of [6]. Both full-smooth excesses come from the even admissible exponents of [12]. The marked Er
+comes from the finite conductor calculation.
+    For an allocation of a full-smooth, o ordinary and b marked roots, put w = k(k + 1) and
+r = bw/(w − o). Hölder’s inequality, using the ordinary wth moment and the full-smooth pointwise
+bound, gives the minor-arc saving
+                                      o            o
+                                                           
+                                        + aρ − 1 −   Er .
+                                      w            w
+For a sharp marked order C > b, the relevant annular order for the unmarked factors is (a +
+o)C/(C − b). When k ≥ 14, take outer width P in [3, Theorem 1.3], using t = ⌊k/2⌋ there. Thus
+
+                                                  27
+the annular order must exceed 2⌊k/2⌋ + 4. This also suffices for the ordinary pruning bound. Hölder
+with the sharp Cth moment of F gives a logarithmic saving past the core of width Q = (log P )1/15 .
+    On the core, the standard smooth expansion in [2, proof of Theorem 6.2] and the marked
+expansion in [6] have the same normalized complete sums and singular integral. The smooth
+and marked leading constants are positive. The error from the smooth expansion has size
+O(P a+o+b−k Q3 (log P )−1/4 ). The usual primitive local condition holds at a + o + b ≥ 4k. For the
+density bound, an even allocation supplies the squared kernel for Bessel’s inequality on primitive
+locally admissible targets.
+
+           k   a   o         b     C     Lower bound for 106 times the saving     Upper bound
+          16   4   0      84      90                                       2842            88
+          17   4   0      90      96                                        839            94
+          18   4   0      96     102                                       1363           100
+          19   5   0     102     108                                       3635           107
+          20   5   0     108     114                                       3997           113
+
+
+12     The comparison over number fields
+We use the conventions of [8]. Write Jk for the additive subgroup of OK generated by integral
+kth powers. The bound GK (k) ≤ s means that every totally positive ν ∈ Jk of sufficiently large
+absolute norm is a sum of at most s powers xki , where the xi are nonzero, totally positive algebraic
+integers and |NK/Q xi | ≪K,k,s |NK/Q ν|1/k . The norm threshold may depend on K. The primitive
+local width requires a unit coordinate in every finite completion. We write Γ0,K (k) for the quantity
+denoted by HK (k) in [8]. Its supremum over number fields is finite for each k. At k = 5, . . . , 10
+the public field bounds of 2 December are 17, 24, 31, 38, 44, 50. The unpublished septic refinement
+uses µK (83/4) ≤ 14.2711519171 and a fourteen-interval cover with positive minimum saving for
+one ordinary and 29 marked roots. At k = 9 the public construction takes seven ordinary and 37
+marked roots over K, whereas the rational construction takes five ordinary and 38 marked roots.
+
+12.1    Analytic orders
+Apply [8, Theorem 11.2]. Its second alternative gives GK (k) ≤ max(S, Γ0,K (k)) at the admissible
+even order S itself. In the terminology of that argument, the integer b counts ordinary variables.
+The remaining variables use the marked moment at order r and defect D. The conditions include
+S > 2k, b/w > (1 − b/w)D and S − b ≥ r(1 − b/w) with w = k(k + 1). The preliminary branch of
+the distributed anc/number-field/linear/all_degrees.py tests precisely these conditions with
+strict margin. Its orders in increasing degree are
+
+                       60,   66,   72,     80,   86,   94,   100,   106,   114,   120.
+
+Theorem 5.26 of [8] gives Γ0,K (p) ≤ p for primes p ≥ 5, settling the four prime rows immediately.
+
+12.2    Numerical ceilings for the composite degrees
+To evaluate Table 1, use the uniformizer and weighted Witt estimates in [8, §4]. If pa ∥k, put
+m = k/pa , r = a + 1, H = (F×   m
+                             q ) , f0 = [Fp (H) : Fp ], t = [Fq : Fp (H)]. Let L be the residue cost in
+Fp (H), so tL ≤ m. Tame places cost at most k + 1. If f0 ≥ r, Lemma 4.6 of [8] and the unramified
+estimate give 4k + r at that place.
+
+                                                       28
+    For a vector of thresholds Nj put Ls = aj=s ⌈Nj /ps ⌉ and V = (p − 1) as=1 ps−1 Ls . The
+                                                P                                  P
+
+odd-place bound is r + tL(L0 + V ). At two the coefficient reduction modulo two has kernel of
+length L0 killed by two. Thus the full length is 2L0 and its 2s -multiple has length at most Ls−1
+for s ≥ 1. The same digit count as in [8, (4.3)] bounds the cost including the reserved roots by
+r + tL(3L0 + 2V ). Entries below use either the constant thresholds of [8, (4.3)] or the explicit
+weighted thresholds in the proof of [8, Theorem 4.4].
+
+            k   Dyadic places                                 Odd wild places
+           12   f0 < 3: tL ≤ 2, N = (7, 10, 10), bound 229    p = 3: 34
+           14   f0 < 2: tL ≤ 3, N = (5, 5), bound 110         p = 7: 26
+           15   tame                                          p = 3, 5: 42 and 32
+           16   tL = 1, N = (5, 8, 12, 16, 16), bound 320     none
+           18   f0 < 2: tL ≤ 2, N = (5, 5), bound 74          p = 3: N = (5, 9, 9), bound 85
+           20   f0 < 3: tL ≤ 2, N = (17, 17, 17), bound 421   p = 5: 42
+
+For the small dyadic residue images the possibilities follow from |H| = (q − 1)/ gcd(m, q − 1). At
+degrees 12, 14, 18 and 20 the exceptional q’s are respectively {2, 4}, {2, 8}, {2, 4} and {2, 4, 16}.
+In these cases H is the full nonzero set of the subfield it spans, so L = 1. These bounds hold for
+every ramification index.
+
+
+Computational material
+The accompanying source archive contains exact finite witnesses for the classical columns of Table 1,
+the seventh-power fractional-moment and amplitude checks, and the rational tail calculation. The
+instructions in certificates/README.md identify the inputs for each row. For the field orders at
+11 ≤ k ≤ 20 the integer recurrence is distributed with [8]. The computed inequalities enter the
+analytic representation arguments above.
+
+
+References
+ [1] J. Bourgain, C. Demeter and L. Guth, Proof of the main conjecture in Vinogradov’s mean
+     value theorem for degrees higher than three, Ann. of Math. (2) 184 (2016), 633–682. DOI.
+
+ [2] J. Brüdern and T. D. Wooley, On Waring’s problem for larger powers, J. Reine Angew. Math.
+     805 (2023), 115–142. Author’s copy.
+
+ [3] J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on major arcs, Int. Math. Res.
+     Not. IMRN 2024 (2024), 14662–14688. DOI.
+
+ [4] J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on minor arcs, Bull. Lond.
+     Math. Soc. 57 (2025), 657–668. DOI.
+
+ [5] S. Chow and R. Dietmann, A linear bound in Waring’s problem, 2026. arXiv:2611.29821.
+
+ [6] M. Davidson, Linear bounds and restricted moments in Waring’s problem, 2026.
+     arXiv:2611.38306. Manuscript source.
+
+ [7] M. Davidson, An improved asymptotic coefficient for Waring’s problem, first version, 1
+     December 2026, Hexagon 2612.00087v1.
+
+                                                 29
+ [8] M. Davidson, Efficient differencing and linear bounds in the Waring–Siegel problem, 2
+     December 2026, arXiv:2611.38310v2.
+
+ [9] R. C. Vaughan, A new iterative method in Waring’s problem, Acta Math. 162 (1989), 1–71.
+
+[10] R. C. Vaughan and T. D. Wooley, Further improvements in Waring’s problem, II: sixth powers,
+     Duke Math. J. 76 (1994), 683–710.
+
+[11] R. C. Vaughan and T. D. Wooley, Further improvements in Waring’s problem, Acta Math.
+     174 (1995), 147–240.
+
+[12] R. C. Vaughan and T. D. Wooley, Further improvements in Waring’s problem, IV: Higher
+     powers, Acta Arith. 94 (2000), 203–285.
+
+[13] T. D. Wooley, Breaking classical convexity in Waring’s problem: sums of cubes and quasi-
+     diagonal behaviour, Invent. Math. 122 (1995), 421–451.
+
+[14] T. D. Wooley, New estimates for smooth Weyl sums, J. London Math. Soc. (2) 51 (1995),
+     1–13. DOI. Author’s copy (PDF).
+
+[15] T. D. Wooley, On Waring’s problem for intermediate powers, Acta Arith. 176 (2016), 241–247.
+
+[16] T. D. Wooley, Explicit linear bounds in Waring’s problem, 29 November 2026, Appendix A.
+     Hexagon 2611.01301v1. PDF.
+
+[17] T. D. Wooley, Explicit linear bounds in Waring’s problem, revised 3 December 2026, Hexagon
+     2611.01301v2.
+
+
+
+
+                                              30
+

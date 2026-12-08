@@ -1,0 +1,91 @@
+Explicit linear bounds in Waring's problem · Hexagon
+Skip to main content
+HEXAGONbetaSubmitAboutWho we areSign in
+Mathematics/math.NT — Number Theory/hexagon:2611.01301v2
+Explicit linear bounds in Waring's problem
+A mix of human-written and AI-generated textHuman understanding: some partsmath.NT — Number Theory
+Contributed by Trevor Wooley
+Version 2 / Nov 29, 2026 / CC BY 4.0OverviewProvenanceToolsReferences 50History
+ViewPDFDownloadsourceBrowsesource filesversions2
+Abstract
+Let G(k)G(k)G(k) denote the least number sss such that every sufficiently large natural number is the sum of at most sss positive integral kkk-th powers. Chow and Dietmann have recently shown that G(k)≪kG(k)\ll kG(k)≪k. We make their method numerically efficient, and prove that G(k)<C0k+7kG(k)<C_0k+7\sqrt kG(k)<C0​k+7k​ for all k≥37k\ge37k≥37, where C0=6.313234…C_0=6.313234\ldotsC0​=6.313234… is given by an explicit series; in particular G(k)<7kG(k)<7kG(k)<7k for k≥76k\ge76k≥76, and G(k)<7.81 kG(k)<7.81\,kG(k)<7.81k for every kkk. For the analogous number G+(k)G^+(k)G+(k) for almost all natural numbers we obtain G+(k)≤12C0k+O(k)G^+(k)\le\frac12C_0k+O(\sqrt k)G+(k)≤21​C0​k+O(k​) when kkk is not a power of 222, and G+(k)=4kG^+(k)=4kG+(k)=4k when k≥8k\ge8k≥8 is a power of 222. The new ingredient is a mean value estimate for smooth Weyl sums: their moments of order s≥C0k+7ks\ge C_0k+7\sqrt ks≥C0​k+7k​ have the expected order of magnitude when k≥37k\ge37k≥37. With a large sieve estimate of Br\"udern and Wooley it gives min⁡1≤n≤N∥αnk∥<N−1/(11k)\min_{1\le n\le N}\|\alpha n^k\|<N^{-1/(11k)}min1≤n≤N​∥αnk∥<N−1/(11k) for every real α\alphaα, when k≥116k\ge116k≥116 and NNN is large. In appendices, further estimates, several of them after Davidson, replace C0C_0C0​ by C0⋆=6.219627…C_0^\star=6.219627\ldotsC0⋆​=6.219627… and give G(k)<C0⋆kG(k)<C_0^\star kG(k)<C0⋆​k for every kkk, and classical Weyl sums on the minor arcs give G(8)≤37G(8)\le37G(8)≤37, G(9)≤44G(9)\le44G(9)≤44 and G(10)≤50G(10)\le50G(10)≤50. For k≤5000k\le5000k≤5000 the proofs involve numerical computations.
+Author comments: The remarkable progress on G(k) obtained by Chow and Dietmann through the use of OpenAI's GPT-6.2 Astra appears difficult to apply, and there is limited indication of the limits of the approach. The motivation for preparing this document is in part that progress on AI has radically altered the mathematical environment when it comes to the digestion and publication of significant work. In times past (indeed, the very recent past), one could reflect at length on new developments, confident that further progress would require the digestion of new ideas, so that a significant stride forward would be encompassed by the next publication of substance. It is now the case that another paper can be produced in hours or days that advances the subject. Obviously, these AI-assisted papers are not really worthy of formal publication. So we have worked with Claude to rapidly convert the initial work into a form that is readily employed, but also more easily accessible to improvement. My hope is that a community endeavour involving somewhere between 10 and 100 (or even more) individuals refines the new ideas into a form ultimately worthy of serious formal publication, ideally with a proof of the bound G(k)<=2k+1 when congruence constraints are absent. The more ambitious goal of showing under the same conditions that G(k)=k+1, meanwhile, would seem to require an entirely new array of ideas. The minor steps along the way, including this manuscript, will likely not be deemed worthy of formal publication. For this last reason, although I have guided Claude very carefully through the writing process, as well as through the research enhancements noted, and have edited the text further, this manuscript is not written to full "Wooley" standards. Nonetheless, it is to be hoped that it proves useful in the community endeavour described. (v2 updated with enhancements 3rd December 2026).
+Provenance statement
+This manuscript was produced as the result of an extended conversation between the author and Anthropic's Claude AI tool. Section 1.0 details the author's motivation for this exercise, and the statement on AI use provides Claude's explanation of the interaction, with two author sentences to finish. The author carried Claude through the extended conversation in order to introduce a long list of ideas for improvements into the basic project. The author has checked the mathematical arguments of this manuscript and lightly edited the text. The computations in Appendices A and C have been lightly checked, but are too extensive for reasonable human-led checks in detail. The production of this manuscript would not have been possible without the gracious assistance of Claude Fable 5.2 and Claude Opus~5.5.
+Tools used
+AnthropicClaude FableVersion 5.2
+AnthropicClaude OpusVersion 5.5
+Python Software FoundationProgramming LanguageVersion Python
+References
+R. C. Baker, Diophantine inequalities , London Math. Soc. Monographs (N.S.) 1, Oxford University Press, Oxford, 1986.
+R. C. Baker, Small fractional parts of polynomials , Funct. Approx. Comment. Math. 55 (2016), 131--137.
+J. Bourgain, On the Vinogradov mean value , Proc. Steklov Inst. Math. 296 (2017), 30--40.
+J. Bourgain, Decoupling, exponential sums and the Riemann zeta function , J. Amer. Math. Soc. 30 (2017), 205--224.
+J. Bourgain, C. Demeter and L. Guth, Proof of the main conjecture in Vinogradov's mean value theorem for degrees higher than three , Ann. of Math. (2) 184 (2016), 633--682.
+J. Brüdern and T. D. Wooley, On Waring's problem for cubes and smooth Weyl sums , Proc. London Math. Soc. (3) 82 (2001), 89--109.
+J. Brüdern and T. D. Wooley, On Waring's problem for larger powers , J. reine angew. Math. 805 (2023), 115--142; arXiv:2211.10380v1 (https://arxiv.org/abs/2211.10380v1).arXiv
+J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on major arcs , Int. Math. Res. Not. IMRN 2024 , 14662--14688; arXiv:2405.18608v1 (https://arxiv.org/abs/2405.18608v1).arXiv
+J. Brüdern and T. D. Wooley, Partitio Numerorum: sums of squares and higher powers , Funct. Approx. Comment. Math. 71 (2024), 21--67.
+J. Brüdern and T. D. Wooley, On Waring's problem: beyond Freĭman's theorem , J. London Math. Soc. (2) 109 (2024), no. 1, Paper No. e12820; arXiv:2302.12920v1 (https://arxiv.org/abs/2302.12920v1).arXivShow all 50 referencesShow fewer references
+J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on minor arcs , Bull. Lond. Math. Soc. 57 (2025), 657--668; arXiv:2408.06441v1 (https://arxiv.org/abs/2408.06441v1).arXiv
+S. Chow and R. Dietmann, A linear bound in Waring's problem , preprint; arXiv:2611.29821v1 (https://arxiv.org/abs/2611.29821v1).arXiv
+M. Davidson, Linear bounds and restricted moments in Waring's problem , preprint, 27 November 2026, revised 29 November 2026.
+M. Davidson, An improved asymptotic coefficient for Waring's problem , AI research report, Hexagon 2612.00087v1, 2026.
+C. Demeter, L. Guth and H. Wang, Small cap decouplings , with an appendix by D. R. Heath-Brown, Geom. Funct. Anal. 30 (2020), 989--1062.
+P. X. Gallagher, Primes in progressions to prime-power modulus , Invent. Math. 16 (1972), 191--201.
+S. W. Graham and C. J. Ringrose, Lower bounds for least quadratic non-residues , in: Analytic number theory (Allerton Park, IL, 1989), Progr. Math. 85 , Birkhäuser, Boston, 1990, pp. 269--309.
+G. Halász, Über die Mittelwerte multiplikativer zahlentheoretischer Funktionen , Acta Math. Acad. Sci. Hungar. 19 (1968), 365--403.
+G. H. Hardy and J. E. Littlewood, A new solution of Waring's problem , Quart. J. Math. Oxford 48 (1920), 272--293.
+G. H. Hardy and J. E. Littlewood, Some problems of ``Partitio Numerorum'': IV. The singular series in Waring's Problem and the value of the number G(k)G(k)G(k) , Math. Z. 12 (1922), 161--188.
+G. H. Hardy and J. E. Littlewood, Some problems of ``Partitio Numerorum'' (VI): Further researches in Waring's Problem , Math. Z. 23 (1925), 1--37.
+G. H. Hardy and E. M. Wright, An introduction to the theory of numbers , 6th ed., Oxford University Press, Oxford, 2008.
+D. R. Heath-Brown, Hybrid bounds for Dirichlet LLL-functions , Invent. Math. 47 (1978), 149--170.
+D. R. Heath-Brown, The fractional part of αnk\alpha n^kαnk , Mathematika 35 (1988), 28--37.
+D. R. Heath-Brown, A new kkkth derivative estimate for exponential sums via Vinogradov's mean value , Tr. Mat. Inst. Steklova 296 (2017), 95--110; Proc. Steklov Inst. Math. 296 (2017), 88--103.
+M. N. Huxley, Exponential sums and the Riemann zeta function V , Proc. London Math. Soc. (3) 90 (2005), 1--41.
+A. A. Karatsuba, The function G(n)G(n)G(n) in Waring's problem , Izv. Akad. Nauk SSSR Ser. Mat. 49 (1985), 935--947, 1119.
+D. Milićević, Sub-Weyl subconvexity for Dirichlet LLL-functions to prime power moduli , Compos. Math. 152 (2016), 825--875.
+H. L. Montgomery, Mean and large values of Dirichlet polynomials , Invent. Math. 8 (1969), 334--345.
+H. L. Montgomery, Topics in multiplicative number theory , Lecture Notes in Math. 227, Springer-Verlag, Berlin--New York, 1971.
+O. Robert, On the fourth derivative test for exponential sums , Forum Math. 28 (2016), 403--404.
+O. Robert and P. Sargos, A fourth derivative test for exponential sums , Compositio Math. 130 (2002), 275--292.
+R. C. Vaughan, On Waring's problem for smaller exponents , Proc. London Math. Soc. (3) 52 (1986), 445--463.
+R. C. Vaughan, A new iterative method in Waring's problem , Acta Math. 162 (1989), 1--71.
+R. C. Vaughan, The Hardy--Littlewood method , 2nd ed., Cambridge Tracts in Math. 125 , Cambridge University Press, Cambridge, 1997.
+R. C. Vaughan and T. D. Wooley, Further improvements in Waring's problem, II: sixth powers , Duke Math. J. 76 (1994), 683--710.
+R. C. Vaughan and T. D. Wooley, Further improvements in Waring's problem , Acta Math. 174 (1995), 147--240.
+R. C. Vaughan and T. D. Wooley, Further improvements in Waring's problem, IV: higher powers , Acta Arith. 94 (2000), 203--285.
+R. C. Vaughan and T. D. Wooley, Waring's problem: a survey , in: Number theory for the millennium, III (Urbana, IL, 2000), A K Peters, Natick, MA, 2002, pp. 301--340.
+I. M. Vinogradov, On an upper bound for G(n)G(n)G(n) , Izv. Akad. Nauk SSSR Ser. Mat. 23 (1959), 637--642.
+A. Weil, On some exponential sums , Proc. Nat. Acad. Sci. U.S.A. 34 (1948), 204--207.
+T. D. Wooley, On simultaneous additive equations and Waring's problem , Ph.D. thesis, University of London, 1990.
+T. D. Wooley, Large improvements in Waring's problem , Ann. of Math. (2) 135 (1992), 131--164.
+T. D. Wooley, The application of a new mean value theorem to the fractional parts of polynomials , Acta Arith. 65 (1993), 163--179.
+T. D. Wooley, New estimates for smooth Weyl sums , J. London Math. Soc. (2) 51 (1995), 1--13.
+T. D. Wooley, Breaking classical convexity in Waring's problem: sums of cubes and quasi-diagonal behaviour , Invent. Math. 122 (1995), 421--451.
+T. D. Wooley, The asymptotic formula in Waring's problem , Int. Math. Res. Not. IMRN 2012 , no. 7, 1485--1504.
+T. D. Wooley, On Waring's problem for intermediate powers , Acta Arith. 176 (2016), 241--247.
+T. D. Wooley, The cubic case of the main conjecture in Vinogradov's mean value theorem , Adv. Math. 294 (2016), 532--561.
+T. D. Wooley, Nested efficient congruencing and relatives of Vinogradov's mean value theorem , Proc. London Math. Soc. (3) 118 (2019), 942--1016.
+Version history
+v1 · 112 pagesSubmitted by Trevor WooleyThe remarkable progress on G(k) obtained by Chow and Dietmann through the use of OpenAI's GPT-6.2 Astra appears difficult to apply, and there is limited indication of the limits of the approach. The motivation for preparing this document is in part that progress on AI has radically altered the mathematical environment when it comes to the digestion and publication of significant work. In times past (indeed, the very recent past), one could reflect at length on new developments, confident that further progress would require the digestion of new ideas, so that a significant stride forward would be encompassed by the next publication of substance. It is now the case that another paper can be produced in hours or days that advances the subject. Obviously, these AI-assisted papers are not really worthy of formal publication. So we have worked with Claude to rapidly convert the initial work into a form that is readily employed, but also more easily accessible to improvement. My hope is that a community endeavour involving somewhere between 10 and 100 (or even more) individuals refines the new ideas into a form ultimately worthy of serious formal publication, ideally with a proof of the bound G(k)<=2k+1 when congruence constraints are absent. The more ambitious goal of showing under the same conditions that G(k)=k+1, meanwhile, would seem to require an entirely new array of ideas. The minor steps along the way, including this manuscript, will likely not be deemed worthy of formal publication. For this last reason, although I have guided Claude very carefully through the writing process, as well as through the research enhancements noted, and have edited the text further, this manuscript is not written to full "Wooley" standards. Nonetheless, it is to be hoped that it proves useful in the community endeavour described.SupersededNov 28, 2026
+v2 · 196 pagesSubmitted by Trevor WooleyThe remarkable progress on G(k) obtained by Chow and Dietmann through the use of OpenAI's GPT-6.2 Astra appears difficult to apply, and there is limited indication of the limits of the approach. The motivation for preparing this document is in part that progress on AI has radically altered the mathematical environment when it comes to the digestion and publication of significant work. In times past (indeed, the very recent past), one could reflect at length on new developments, confident that further progress would require the digestion of new ideas, so that a significant stride forward would be encompassed by the next publication of substance. It is now the case that another paper can be produced in hours or days that advances the subject. Obviously, these AI-assisted papers are not really worthy of formal publication. So we have worked with Claude to rapidly convert the initial work into a form that is readily employed, but also more easily accessible to improvement. My hope is that a community endeavour involving somewhere between 10 and 100 (or even more) individuals refines the new ideas into a form ultimately worthy of serious formal publication, ideally with a proof of the bound G(k)<=2k+1 when congruence constraints are absent. The more ambitious goal of showing under the same conditions that G(k)=k+1, meanwhile, would seem to require an entirely new array of ideas. The minor steps along the way, including this manuscript, will likely not be deemed worthy of formal publication. For this last reason, although I have guided Claude very carefully through the writing process, as well as through the research enhancements noted, and have edited the text further, this manuscript is not written to full "Wooley" standards. Nonetheless, it is to be hoped that it proves useful in the community endeavour described. (v2 updated with enhancements 3rd December 2026).CurrentDec 03, 2026
+Identifiers and rights
+Hexagonhexagon:2611.01301v2
+DOINot assigned
+ORCID0000-0002-8781-4706
+Version2 / current
+LicenseCC BY 4.0@misc{hexagon:2611.01301v2,
+ title={Explicit linear bounds in Waring's problem},
+ author={{Trevor Wooley}},
+ key={hexagon:2611.01301v2},
+ howpublished={Hexagon preprint hexagon:2611.01301v2},
+ year={2026},
+ note={Contributor credit: Trevor Wooley. Text origin: A mix of human-written and AI-generated. Some parts of this contribution, but not all, have been checked and understood by a human. Declared AI tools: Anthropic Claude Fable 5.2; Anthropic Claude Opus 5.5; Python Software Foundation Programming Language Python},
+ url={https://hexagonmath.org/2611.01301v2}
+}
+Copy BibTeXDownload .bib
+Report a problem with this record
+Tags
+math.NT — Number TheoryWaring's problemfractional partssmooth Weyl sumsMSC 11P05MSC 11P55MSC 11L07MSC 11L15MSC 11J54
+© 2026 Hexagon Mathematics FoundationAPIRSS feedsReport a problemContact

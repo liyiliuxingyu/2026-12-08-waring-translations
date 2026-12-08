@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/HZ0EDFW6s7oeLDLrY6Rul4hqqFw</id>
+  <title>arXiv Query: search_query=&amp;id_list=2611.29821,2611.38306&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-08T10:15:45Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=5&amp;id_list=2611.29821,2611.38306" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.38306v2</id>
+    <title>Linear bounds and restricted moments in Waring's problem</title>
+    <updated>2026-12-04T04:59:32Z</updated>
+    <link href="https://arxiv.org/abs/2611.38306v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.38306v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove $G(k) &lt; 6.873k$ for every positive integer $k$ and $\limsup_{k \to \infty} G(k)/k \le 6.87205868$. For eighth and ninth powers we obtain $G(8) \le 38$ and $G(9) \le 44$. We estimate moments of Weyl sums over integers with marked prime factors by bounding the sum of squared large values on each fibre of a power map. Vinogradov's mean value theorem and arithmetic van der Corput transformations control the resulting Gram matrices. For $k = 2^j$, $j \ge 3$, we obtain $G_1(k) = 4k$ and compute the density of the represented integers for a range of smaller numbers of summands. At the same linear threshold as for $G(k)$, the roots can be squarefree with a common number of prime factors. A reciprocal exponent sum of $6.873$ suffices to represent all large integers by mixed powers. In particular, the number of consecutive exponents needed, starting at $k$, has order $k$. For large $k$ we obtain $\min_{1 \le n \le P} \|αn^k\| \le P^{-1/(12.04k)}$ uniformly for real $α$. Finally, $\gg A^{0.91709477}$ integers up to $A$ have a growing number of representations by three positive cubes with distinct squarefree roots. The full weighted Hooley-Manin asymptotic would give lower density greater than $0.09521$ for sums of three positive cubes.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-27T21:44:44Z</published>
+    <arxiv:comment>47 pages, 0 figures. For numerical certificates and Lean formalizations, see https://github.com/morley988/warings-problem</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Morley Davidson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29821v2</id>
+    <title>A linear bound in Waring's problem</title>
+    <updated>2026-12-05T16:11:20Z</updated>
+    <link href="https://arxiv.org/abs/2611.29821v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29821v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Waring's problem (1770) concerns the least s such that any sufficiently large positive integer is a sum of at most s many perfect k-th powers. We show that this has order of magnitude k.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T22:55:51Z</published>
+    <arxiv:comment>Expanded introduction and given modest explicit constant</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Sam Chow</name>
+    </author>
+    <author>
+      <name>Rainer Dietmann</name>
+    </author>
+  </entry>
+</feed>

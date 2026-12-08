@@ -1,0 +1,5 @@
+在 $t\leqslant\frac14$ 时成立；且对 $J\geqslant2$，右端至少为 $J-1+2t$，因为 $2^{J+1}t\leqslant1$，而 $J\vartheta\leqslant\frac12J\leqslant J-1$。
+
+(iii) 由 (ii)，每个区间 $(1,R_J(t)]$ 都包含在 $I_0\cup\cdots\cup I_J$ 中，而满足 $c_w=0$ 的区间 $P_{w,\nu}$ 从 1 开始。按假设，每个 $i\geqslant1$ 的 $J_i$ 都从不超过其前驱右端点的一点开始；故对 $i$ 归纳可知，$J_0,\ldots,J_i$ 的并包含从 1（不含）到这些区间的右端点中最大者为止的区间（一个区间可以是空的，但此时它的右端点小于其左端点，该步是平凡的）。于是所有这些区间的并包含 $(1,\theta]$，而 (i) 与 (ii) 给出该断言。
+
+(iv) (iii) 中的每个左端点都是有限多个项 $\lambda_0+\lambda_1t+\lambda_2\vartheta$ 中的最大者，而每个右端点都是有限多个项 $\rho_0-\rho_1t-\rho_2\vartheta$ 中的最小者，其中系数为实数；于是左端点与右端点之间、或 $\theta$ 与右端点之间的条件，等价于各个项之间的条件。由定义可以读出：$\lambda_1,\lambda_2,\rho_1\geqslant0$ 且 $\rho_2>0$，只有两个例外：右端点 $R_J(t)$ 有 $\rho_2=0$，而 $P_{w,\nu}$ 的左端点 $1+c_w\vartheta$ 有 $\lambda_2=c_w$；对右端点 $R_{w,\nu}(t)$，注意 $\gamma_\nu$ 与 $\delta_\nu$ 为正。对帐篷与区间 $M_D$ 的左端点有 $\lambda_2>0$，$N_{D,\iota}$ 的左端点 $l_D^N$ 亦然；$Q_{D,\iota}$ 的左端点含 $l_D$ 的各项以及项 $D-\frac12$，对后者 $\lambda_1=\lambda_2=0$。$r_{D,\iota}^N$ 的各项满足 $\rho_1=D(D+1)/(-x_U)$ 或 $\rho_1=(1-x_\beta)D(D+1)/(-x_U)$，且 $\rho_2=x_\vartheta/x_U>0$，因为每个 $x_\vartheta$

@@ -1,0 +1,61 @@
+An improved asymptotic coefficient for Waring's problem · Hexagon
+Skip to main content
+HEXAGONbetaSubmitAboutWho we areSign in
+Mathematics/math.NT — Number Theory/hexagon:2612.00087v2
+An improved asymptotic coefficient for Waring's problem
+A mix of human-written and AI-generated textHuman understanding: some partsmath.NT — Number Theory
+Contributed by Morley Davidson
+Version 2 / Dec 01, 2026 / CC BY 4.0OverviewProvenanceToolsReferences 17History
+ViewPDFDownloadsourceBrowsesource filesversions2
+Abstract
+Let G(k)G(k)G(k) denote the least number of positive integral kkkth powers
+sufficient to represent every sufficiently large positive integer. We obtain
+lim sup⁡k→∞G(k)/k≤6.216216301169\limsup_{k\to\infty}G(k)/k\le 6.216216301169limsupk→∞​G(k)/k≤6.216216301169.
+Averaging the Taylor shift over prime multiples and completing the count of close
+coefficient pairs give the first conductor profile. An exact supporting line
+for the degree-four Fourier estimate sharpens the tail of the refined profile.
+This approach also yields new bounds for small kkk starting at degree seven; a fractional smooth moment and two shortenings give G(7)≤30G(7)\le30G(7)≤30. We give fixed-degree bounds through degree twenty and compare them with bounds uniform over number fields.
+Provenance statement
+AI used: GPT-Astra 6.2 (Ultra, 30 minutes of mathematical research time)
+Tools used
+OpenAIChatGPTVersion 6.2 Astra
+References
+J. Bourgain, C. Demeter and L. Guth, Proof of the main conjecture in Vinogradov's mean value theorem for degrees higher than three , Ann. of Math. (2) 184 (2016), 633--682. DOI (https://doi.org/10.4007/annals.2016.184.2.7).DOI
+J. Brüdern and T. D. Wooley, On Waring's problem for larger powers, J. Reine Angew. Math. 805 (2023), 115--142. Author's copy (https://www.math.purdue.edu/~twooley/publ/20230915wpk.pdf).link
+J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on major arcs, Int. Math. Res. Not. IMRN 2024 (2024), 14662--14688. DOI (https://doi.org/10.1093/imrn/rnae252).DOI
+J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on minor arcs, Bull. Lond. Math. Soc. 57 (2025), 657--668. DOI (https://doi.org/10.1112/blms.13219).DOI
+S. Chow and R. Dietmann, A linear bound in Waring's problem , 2026. arXiv:2611.29821 (https://arxiv.org/abs/2611.29821).arXiv
+M. Davidson, Linear bounds and restricted moments in Waring's problem , 2026. arXiv:2611.38306 (https://arxiv.org/abs/2611.38306). Manuscript source (https://github.com/morley988/warings-problem/blob/main/manuscript/waring_classical_preprint.tex).arXiv
+M. Davidson, An improved asymptotic coefficient for Waring's problem, first version, 1 December 2026, Hexagon 2612.00087v1 (https://hexagonmath.org/2612.00087v1).hexagon
+M. Davidson, Efficient differencing and linear bounds in the Waring--Siegel problem, 2 December 2026, arXiv:2611.38310v2 (https://arxiv.org/abs/2611.38310v2).arXiv
+R. C. Vaughan, A new iterative method in Waring's problem, Acta Math. 162 (1989), 1--71.
+R. C. Vaughan and T. D. Wooley, Further improvements in Waring's problem, II: sixth powers, Duke Math. J. 76 (1994), 683--710.Show all 17 referencesShow fewer references
+R. C. Vaughan and T. D. Wooley, Further improvements in Waring's problem, Acta Math. 174 (1995), 147--240.
+R. C. Vaughan and T. D. Wooley, Further improvements in Waring's problem, IV: Higher powers, Acta Arith. 94 (2000), 203--285.
+T. D. Wooley, Breaking classical convexity in Waring's problem: sums of cubes and quasi-diagonal behaviour, Invent. Math. 122 (1995), 421--451.
+T. D. Wooley, New estimates for smooth Weyl sums , J. London Math. Soc. (2) 51 (1995), 1--13. DOI (https://doi.org/10.1112/jlms/51.1.1). Author's copy (PDF) (https://www.math.purdue.edu/~twooley/publ/1995%20sws.pdf).DOI
+T. D. Wooley, On Waring's problem for intermediate powers, Acta Arith. 176 (2016), 241--247.
+T. D. Wooley, Explicit linear bounds in Waring's problem , 29 November 2026, Appendix A. Hexagon 2611.01301v1 (https://hexagonmath.org/2611.01301v1). PDF (https://hexagonmath.org/pdf/2611.01301v1).hexagon
+T. D. Wooley, Explicit linear bounds in Waring's problem, revised 3 December 2026, Hexagon 2611.01301v2 (https://hexagonmath.org/2611.01301v2).hexagon
+Version history
+v1 · 15 pagesSubmitted by Morley DavidsonInitial depositSupersededDec 01, 2026
+v2 · 30 pagesSubmitted by Morley DavidsonSubmitted as a new versionCurrentDec 04, 2026
+Identifiers and rights
+Hexagonhexagon:2612.00087v2
+DOINot assigned
+ORCID0009-0003-4657-8668
+Version2 / current
+LicenseCC BY 4.0@misc{hexagon:2612.00087v2,
+ title={An improved asymptotic coefficient for Waring's problem},
+ author={{Morley Davidson}},
+ key={hexagon:2612.00087v2},
+ howpublished={Hexagon preprint hexagon:2612.00087v2},
+ year={2026},
+ note={Contributor credit: Morley Davidson. Text origin: A mix of human-written and AI-generated. Some parts of this contribution, but not all, have been checked and understood by a human. Declared AI tools: OpenAI ChatGPT 6.2 Astra},
+ url={https://hexagonmath.org/2612.00087v2}
+}
+Copy BibTeXDownload .bib
+Report a problem with this record
+Tags
+math.NT — Number TheoryWaring's problemMSC 11P05
+© 2026 Hexagon Mathematics FoundationAPIRSS feedsReport a problemContact

@@ -1,0 +1,1012 @@
+                                                           A LINEAR BOUND IN WARING’S PROBLEM
+
+                                                                     SAM CHOW AND RAINER DIETMANN
+
+                                                 Abstract. Waring’s problem (1770) concerns the least s such that any sufficiently
+                                                 large positive integer is a sum of at most s many perfect k th powers. We show that
+                                                 this has order of magnitude k.
+arXiv:2611.29821v2 [math.NT] 5 Dec 2026
+
+
+
+
+                                                                               1. Introduction
+                                            Waring’s problem [26], [21, §1.1] dates back to 1770. In its modern formulation, it
+                                          concerns G(k), which is the least s such that any sufficiently large positive integer is a
+                                          sum of at most s many perfect k th powers. A simple counting argument implies that
+                                                                                  G(k) ⩾ k + 1
+                                          for all k ⩾ 2, see for example [12, §21.6]. When k ⩾ 4 is a power of two, local
+                                          considerations imply the stronger lower bound G(k) ⩾ 4k, see [22, §8].
+                                             Hilbert [14] was the first to establish the finiteness of G(k) for all k. Pioneering
+                                          work of Hardy and Littlewood [10] delivered an upper bound of the form G(k) ≪ k2k .
+                                          As early as 1934, Vinogradov [23] lowered the order of magnitude to G(k) ≪ k log k.
+                                          For large k, the best upper bound hitherto obtained is due to Brüdern and Wooley [3,
+                                          Theorem 1.1], who showed that
+                                                                          G(k) ⩽ ⌈k(log k + 4.20032)⌉                                  (1.1)
+                                          for all k ∈ N. This used the circle method of Hardy and Littlewood [21], building
+                                          on work of Davenport [7, 8], [22, §11], and subsequent work of Vaughan [20] and
+                                          Wooley [28] involving smooth numbers.
+                                             We determine that G(k) has order of magnitude k.
+                                          Theorem 1.1. We have
+                                                                                G(k) ⩽ 1922k + 1
+                                          for all k ∈ N.
+                                          Remark 1.2. We initially posted this manuscript to arXiv with the inexplicit bound
+                                          G(k) ≪ k. To facilitate readability, we have not sought the best possible constant factor
+                                          here. The present explicit bound reflects what we could obtain without substantially
+                                          changing the argument or making it more complicated. There have since been several
+                                          posts to arXiv and Hexagon about the constant.
+                                             We note that Sawin [19] obtained a linear bound for the analogous problem over
+                                          Fq [T ], assuming certain lower bounds on the cardinality and characteristic of Fq . The
+                                          number of variables there was recently refined by Hase-Liu [13], who obtained a bound
+                                          of 2k + 1 under similar hypotheses.
+                                            2020 Mathematics Subject Classification. 11P05 (primary); 11P55 (secondary).
+                                            Key words and phrases. Waring’s problem, circle method, diophantine equations.
+                                                                                         1
+2                            SAM CHOW AND RAINER DIETMANN
+
+Proof outline. We use the circle method, noting by orthogonality that the number
+of representations of N as a sum of s many positive k th powers is
+                                   Z X          !s
+                       Rs,k (N ) =       e(αnk ) e(−N α) dα,
+                                     T   n⩽P
+              1/k
+where P = N         and T is the torus R/Z. We will establish the stronger result that
+                                    Rs,k (N ) ≫s,k P s−k ,
+when k > 108 and s ⩾ 1922k + 1. To handle k ⩽ 108 , we will simply invoke the bound
+(1.1) of Brüdern and Wooley. Note that P s−k is expected to be the correct order of
+magnitude for Rs,k (N ).
+  The following mean value estimate is key.
+Theorem 1.3. For all integers k > 108 , there exist a constant dk > 0 and a set
+Ak (P ) ⊆ [1, P ] ∩ Z such that
+                                                                      r
+                                            Z
+                                                                                         2
+                                                   X
+       #Ak (P ) ∼ dk P      (P → ∞),                        e(αnk )       dα ≪k P r−k+4/k ,
+                                               T n∈A (P )
+                                                    k
+
+where r = 1920k + 1.
+                                                                                              2
+   Additional smooth variables then deliver a further saving of more than P 4/k on
+the minor arcs. The major arcs then provide the main contribution and complete the
+proof.
+   To establish Theorem 1.3, we use ‘factors and fibres’. The former is a p-adic analogue
+of the diminishing ranges argument, as espoused by Davenport [8]. Factoring out some
+mk from the phase αnk of a Weyl sum of length X, the length shortens from X to
+X/m. Here m is a product of primes from disjoint intervals, and n/m is a smooth
+cofactor. This is a deliberate restriction on the variables which is highly advantageous
+when it comes to bounding the mean value.
+   The latter refers to fibres of the multiplication by mk map on T. Assume that m
+and W are not too large. The main proposition then asserts that, for any β ∈ T, there
+are at most Ok (W 2 ) many α ∈ T such that
+                                         mk α = β
+and the Weyl sum has size at least X/W . Its proof uses the Gram matrix of the phase
+vectors e(nk α) on the fibre, and we use congruences to control the entries.
+  The main proposition enables an iterative process on the large spectrum. It parallels
+Vaughan’s [20], but is measure theoretic. Another difference is that our process is
+adaptive. It is important to carefully choose how many primes to remove at each step.
+The trade-off is between the effective shortening of the Weyl sums and the bound on
+the number of bad points on the fibre.
+Two novelties. We consider Proposition 3.2 to be the main novelty. As discussed,
+it uses a Hilbert space structure to bound the number of α ∈ T such that mk α = β
+and the Weyl sum has size at least X/W . We have learned from Trevor Wooley that
+this bears similarity to the method of Halázs and Montgomery [18, Chapters 1 and
+8]. There, the large sieve is used to bound the count of separated t ∈ [T, 2T ] such
+                        A LINEAR BOUND IN WARING’S PROBLEM                              3
+
+that a Dirichlet polynomial n⩽N an n−it is large. Separately, we have learned from
+                              P
+[6] that a similar Hilbert space technique was employed by Vinogradov [23] to obtain
+G(k) ≪ k log k, although this did not involve frequency space.
+   The execution requires a bound on the operator norm of a Gram matrix. The
+differences between points on the fibre of the multiplication by mk map on the torus
+come with an effective denominator q, by reducing fractions, and we decompose the
+matrix accordingly. For small q, we use congruences and circulant matrices to bound
+the eigenvalues and hence the operator norm. For large q, we use the aforementioned
+Weyl-type estimate [2, Theorem 5] to bound the L1 norms of the rows and hence the
+operator norm.
+   GPT-6.2 Astra initially considered the main novelty to be the adaptive choice of
+how many primes to factor out. This is seen in the proof of Proposition 5.1, when
+T is chosen. As discussed, there is a subtle trade-off between the diminishing ranges
+and the bound on the number of bad points on the fibre. The choice is adaptive in
+the sense that it depends on the primes that have already been chosen before turning
+to S, i.e. the context of (2.3). The AI has since revised its opinion and agrees that
+Proposition 3.2 is indeed the main innovation.
+Further historical discussion. Let us briefly elaborate on the development of some
+of the existing tools used in the proof of Theorem 1.1.
+   In the Hardy–Littlewood circle method, the torus T is divided into major arcs and
+minor arcs. The major arcs are short intervals around Farey fractions, and eventually
+deliver the main contribution ≍ P s−k . To show that the minor arcs contribute o(P s−k ),
+we couple our mean value estimate with a pointwise saving for the Weyl sum on the
+minor arcs. In its most basic form, this is provided through a process known as Weyl
+differencing. Weyl [27] was thereby able to induct on the degree to establish the bound
+                                                                   1−k
+                      X
+                         e(αnk ) ≪k,ε P 1+ε (q −1 + P −1 + qP −k )2 ,              (1.2)
+                    n⩽P
+
+for any k ∈ N and ε > 0, assuming that |α − a/q| ⩽ q −2 and (a, q) = 1.
+   To extend the zero-free region for the Riemann zeta function, Vinogradov [25] and
+Korobov [16] investigated the so-called Vinogradov mean value,
+                                Z X                            2t
+                                                             k
+                    Jt,k (P ) =        e(α1 n1 + · · · + αk n ) dα,
+                                Tk n⩽P
+
+although Vinogradov had introduced this earlier [24]. In a major breakthrough, an es-
+sentially sharp upper bound for Jt,k (P ) was determined by Bourgain–Demeter–Guth [1]
+and Wooley [29, 30]. This had direct consequences for Waring’s problem, in particular
+for the asymptotic formula for Rs,k (N ). Additionally, it led to a Weyl-type inequality
+provided by Bourgain [2] which is stronger for large k, wherein one replaces 21−k by
+   1
+k(k−1)
+       in (1.2).
+   Hardy and Littlewood introduced diminishing ranges in [11]. By orthogonality, mean
+values at even moments count solutions to diophantine equations, e.g. if t ∈ N then
+                                 Z X               2t
+                                                k
+                                           e(αn ) dα
+                                   T n⩽P
+4                                SAM CHOW AND RAINER DIETMANN
+
+counts integer tuples (x1 , . . . , xt , y1 , . . . , yt ) ∈ [1, P ]2t such that
+                                    xk1 + · · · + xkt = y1k + · · · + ytk .
+The basic idea is that if the pairs (xj , yj ) lie in rapidly diminishing ranges, then the
+only solutions are diagonal solutions, i.e. those for which we have
+                                   {{x1 , . . . , xt }} = {{y1 , . . . , yt }}
+as multi-sets. With more slowly diminishing ranges, a differencing procedure can still
+reap savings, see for instance [17]. In any case, the strong restriction imposed by the
+ranges is costly.
+  As mentioned, Davenport [8] developed a p-adic analogue of the diminishing ranges
+technique, which is essential to our proof; see [17] for a simple case of this. Vaughan [20]
+incorporated Davenport’s approach into a new iterative method. Wooley shortly af-
+terwards refined the argument in [28], reducing the G(k) bound from roughly 2k log k
+to roughly k log k.
+  Our version of Davenport’s argument works directly in Fourier space. We factor mk
+out of the phase αnk . The cofactor n/m is smooth, which is to say that it has no large
+prime divisors. Smooth Weyl sums featured prominently in the works of Vaughan [20],
+Wooley [28], and Brüdern–Wooley [3]. To finish the proof of Theorem 1.1, we employ
+the recent analyses by Brüdern and Wooley [4, 5].
+Notation. The letter p is reserved for primes. For x ∈ R, we write e(x) = e2πix .
+   We adopt the Bachmann–Landau and Vinogradov asymptotic notations, as we now
+describe. If f and g are complex-valued functions, then we write f ≪ g or f = O(g)
+if |f | ⩽ C|g| pointwise, for some constant C > 0. We write f ≍ g if g ≪ f ≪ g. We
+write f = o(g) if f /g → 0 in some specified limit, and f ∼ g if f = g(1 + o(1)). We
+use a subscript to indicate that the implied constant C is allowed to depend on certain
+variables.
+AI statement. The work was carried out by GPT-6.2 Astra, rewritten by the authors,
+and proof-read by GPT-6.2 Astra.
+Acknowledgements. We thank Jörg Brüdern and Trevor Wooley for teaching us
+about Waring’s problem and the circle method. We also thank Trevor Wooley for
+helpful comments.
+Funding. SC is supported by a grant of use from OpenAI as part of the ‘ChatGPT
+for Academic Researchers’ programme.
+Rights. For the purpose of open access, the authors have applied a Creative Commons
+Attribution (CC-BY) licence to any Author Accepted Manuscript version arising from
+this submission.
+
+                                                 2. Setup
+    For k ⩽ 108 , we apply (1.1) to find
+                                G(k) ⩽ ⌈k(log k + 4.20032)⌉ ⩽ 23k.
+Thus, we may assume throughout that k > 108 , with P sufficiently large in terms of k.
+                            A LINEAR BOUND IN WARING’S PROBLEM                                            5
+
+  Put
+             γ = k −3 ,     L = log(1/γ) = 3 log k,                R = k 10 ,       I = [1, R] ∩ Z.
+For i ∈ I, let                                                   
+                                       1 − 2γ       i − (R + 1)/2
+                                  ai =           1+                 ,
+                                         R               2R
+so that
+                                              5             X
+                                  0 < ai <      ,                 ai = 1 − 2γ.
+                                             4R             i∈I
+Note that, for some ω = ω(k) ∈ (0, γ/10), we have
+                                  (1 + ω)ai < ai+1                (1 ⩽ i < R).                        (2.1)
+  For each i ∈ I, denote
+                                    Pi = {p : P ai < p ⩽ P (1+ω)ai }.
+For T ⊆ I, write                              (                           )
+                                               Y
+                                      DT =            pi : pi ∈ Pi            .                       (2.2)
+                                                i∈T
+Having disjoint ranges Pi ensures that we have a bijection between elements of DT and
+tuples (pi )i∈T . Fix a sufficiently small positive constant η < min{ai : i ∈ I}, and define
+                                               X
+                                   fY (α) =           e(αuk ).
+                                                       u⩽Y
+                                                    p|u⇒p⩽Y η
+
+The condition η < min{ai : i ∈ I} ensures that the smooth cofactor n/m is coprime to
+the rough factor m.
+  Let S ⊆ I, and suppose pi ∈ Pi is already chosen for each i ∈
+                                                              / S. With these data at
+hand, define
+           P                            X
+   X=Q            = P x,  FS (α; X) =       fX/m (mk α),     F (α) = FI (α; P ). (2.3)
+          i∈S
+           /  p i
+                                       m∈D              S
+
+
+Note that F is a trigonometric polynomial supported on the k th powers of elements of
+                   Ak (P ) = {mu ⩽ P : m ∈ DI , u is (P/m)η -smooth}.
+Lemma 2.1. We have
+                                                                   X
+                              γ ⩽ x ⩽ 1,             0⩽x−                 ai ⩽ 2γ.                    (2.4)
+                                                                    i∈S
+
+If ∅ ̸= T ⊆ S then
+                                     X                                             X 1
+                  FS (α; X) =              FS\T (mk α; X/m),                            ⩽ 1.          (2.5)
+                                    m∈DT                                          m∈D
+                                                                                      m
+                                                                                     T
+
+For T1 ⊆ T and m1 ∈ DT1 ,
+                   X
+                        FS\T (mk α; X/m) = FS\T1 (mk1 α; X/m1 ).
+                          m∈DT
+                          m1 |m
+6                             SAM CHOW AND RAINER DIETMANN
+
+Proof. The inequalities (2.4) follow from the observation that
+                      X               X
+                 x−       ai = 2γ −      (logP pi − ai ) ∈ [2γ − ω, 2γ].
+                        i∈S                i∈S
+                                            /
+
+  The smooth cofactor has no divisors in any Pi , so any integer n = mu in the
+sum FS (α; X) determines its factorisation. The identity in (2.5) follows by grouping
+according to the primes indexed by T , and the final identity follows similarly.
+  By Mertens’s theorem,
+                         X
+                             p−1 ∼ log(1 + ω)     (P → ∞),
+                          p∈Pi
+
+Taking the product over T , each factor is 1-bounded, so the product is too. This
+confirms the inequality in (2.5).                                              □
+
+                               3. Large values on a fibre
+  In this section, we will establish our main proposition. For the whole section, let us
+assume that
+                       −3
+                    P k = P γ ⩽ X ⩽ P,        1 ⩽ M ⩽ L = 3 log k,
+and that
+                                            m ⩽ X M/k
+is a positive, square-free integer that is a product of at most R = k 10 many primes
+exceeding k. Note that all primes in the sets Pi (i ∈ I) exceed k.
+   Our next lemma is a consequence of a Weyl-type inequality.
+Lemma 3.1. Put c = 1/1000. Suppose q | mk and q > X. Further, let a be an integer
+coprime to q. Then
+                                                  2
+                          X
+                              e(ank /q) ≪k X 1−c/M .                        (3.1)
+                                  n⩽X
+                                (n,m)=1
+
+Proof. Define
+                                 U = logX q,        D = ⌈4U ⌉,
+and note that 1 < U ⩽ M. Since k > 108 , we have L = 3 log k < k 1/4 . Consequently,
+                                          L   1           4L(L + 1)   5   1
+              D ⩽ 4L + 1 < k,               < ,                     <√ <     .
+                                          k  12              k         k 132
+    For any prime p | m, let
+                                            ep = vp (q)
+be the highest power of p dividing q, and write
+                                          
+                                       ep                          Y
+                    sp = max 1,                 ,             A=         ps p .
+                                    D + 1/2
+                                                                   p|m
+
+We split the sum over n into residue classes modulo A. As m is square-free and sp ⩾ 1
+for all p | m, we have m | A. Hence by the summation condition (n, m) = 1, for a
+                          A LINEAR BOUND IN WARING’S PROBLEM                            7
+
+residue class of the shape n = n0 + Ay, the condition (n, m) = 1 is satisfied if and only
+if (n0 , m) = 1. Therefore
+                                                        a(n0 + Ay)k
+                   X                  X       X                    
+                            k
+                        e(an /q) =                  e                  .            (3.2)
+                   n⩽X              1⩽n ⩽A    y⩾0
+                                                             q
+                                         0
+                (n,m)=1             (n0 ,m)=1 n0 +Ay⩽X
+
+  Now fix n0 with (n0 , A) = 1. The binomial theorem yields
+                                         k
+                          a(n0 + Ay)k X a k k−j j j
+                                              
+                                      =           n Ay .
+                               q        j=0
+                                            q j 0
+
+Observe that for j > D the coefficient
+                                       
+                                    a k k−j j
+                                         n A
+                                     q j 0
+is an integer. Indeed, suppose p | q. Then p also divides m, and so
+                                                          ep
+                  νp (Aj ) = jsp ⩾ (D + 1)sp ⩾ (D + 1)          ⩾ ep .
+                                                       D + 1/2
+  In (3.2), we may therefore replace a(n0 + Ay)k by its binomial expansion stopped at
+power y D . The coefficient of y D is
+                                          
+                                        a k
+                                  λD :=      nk−D AD .
+                                        q D 0
+We now determine the denominator of this coefficient in lowest terms. Every       prime
+                                                                            k
+                                                                              
+divisor of q divides m and is greater than k, and therefore does not divide D . Moreover
+                               (a, q) = 1,     (n0 , q) = 1,
+the second assertion following from (n0 , m) = 1 and q dividing mk . Consequently,
+cancellation in λD can arise only from the factor AD . Since vp (AD ) = Dsp , the denom-
+inator of λD , in lowest terms, is
+                                       Y
+                                 qD :=   pmax{ep −Dsp ,0} .
+                                       p|m
+
+This is the denominator to which we shall apply a degree-D Weyl-type estimate.
+  The definition of sp ensures that
+                                ep             ep
+                                    ⩽ sp ⩽           + 1.
+                            D + 1/2         D + 1/2
+Taking logarithms in the definition of A, and using that m is square-free, we obtain
+             X                 1    X              X           log q
+     log A =    sp log p ⩽              ep log p +    log p =          + log m.
+                           D + 1/2                            D + 1/2
+              p|m                     p|m            p|m
+
+Dividing by log X yields
+                                           U
+                              logX A ⩽           + logX m.                          (3.3)
+                                         D + 1/2
+8                           SAM CHOW AND RAINER DIETMANN
+
+                      ep
+    Next, since sp ⩾ D+1/2 , we have
+                                                         
+                                                  D                 ep
+                        ep − Dsp ⩽ ep        1−               =
+                                                D + 1/2           2D + 1
+                               ep
+and hence max{ep − Dsp , 0} ⩽ 2D+1 . Summing over the prime divisors of m gives
+                                             log q
+                                       log qD ⩽    .
+                                           2D + 1
+                                            ep
+For a lower bound on log qD , we use sp ⩽ D+1/2  + 1 to find
+                                                         ep
+                    max{ep − Dsp , 0} ⩾ ep − Dsp ⩾            − D.
+                                                      2D + 1
+Consequently,
+                        X  ep            
+                                                      log q
+               log qD ⩾               − D log p =            − D log m.
+                              2D + 1                 2D + 1
+                           p|m
+
+The upshot is that
+                       U                                 U
+                             − D logX m ⩽ logX qD ⩽           .                  (3.4)
+                    2D + 1                             2D + 1
+We now make these estimates explicit. As U > 1 and 4U ⩽ D < 4U + 1,
+                      1       U          U          U      1
+                         <          <         ⩽          < .
+                      11    8U + 3    2D + 1     8U + 1    8
+On the other hand,
+                                         M    (4L + 1)L      1
+                   D logX m ⩽ (4L + 1)     ⩽             <      .
+                                         k         k       132
+As 1/11 − 1/132 = 1/12, it now follows from (3.4) that
+                                     X 1/12 ⩽ qD ⩽ X 1/7 .                       (3.5)
+    Similarly, using D ⩾ 4U in (3.3), we obtain
+                                       U       M  1 L  1
+                         logX A ⩽           +    ⩽ + ⩽
+                                   D + 1/2     k  4 k  3
+and so A ⩽ X 1/3 . Now fix n0 ∈ [1, A] coprime to m and let
+                                                          X
+                  Y = Yn0 = #{y ⩾ 0 : n0 + Ay ⩽ X} ≍         ≫ X 2/3 .          (3.6)
+                                                          A
+  By the degree-D Weyl-type estimate of Bourgain [2, Theorem 5] we have, for every
+ε > 0,
+         Y −1 
+                  a(n0 + Ay)k
+                              
+         X
+                                              −1
+                                                                  1/[D(D−1)]
+              e                 ≪D,ε Y 1+ε qD    + Y −1 + qD Y −D             . (3.7)
+          y=0
+                       q
+By (3.5) and (3.6),
+               −1
+              qD  ⩽ X −1/12 ,       Y −1 ≪ X −2/3 ,    qD Y −D ≪D X 1/7−2D/3 .
+As D ⩾ 5, it follows that
+                                 −1
+                                qD  + Y −1 + qD Y −D ≪ X −1/12 .
+                        A LINEAR BOUND IN WARING’S PROBLEM                                       9
+
+Substituting this into (3.7), we conclude that
+                    Y −1 
+                            a(n0 + Ay)k
+                    X                   
+                         e                 ≪k,ε Y 1+ε X −1/[12D(D−1)] .
+                     y=0
+                                  q
+
+Recalling (3.2) and summing over n0 yields
+            X                                         X
+                 e(ank /q) ≪ X ε−1/[12D(D−1)]                   Yn0 ≪ X 1+ε−1/[12D(D−1)] .
+             n⩽X                                      n0 ⩽A
+           (n,m)=1                                  (n0 ,m)=1
+
+  Since U ⩽ M and M ⩾ 1, we have D = ⌈4U ⌉ ⩽ 4M + 1 ⩽ 5M and in particular
+12D(D − 1) ⩽ 300M 2 . Thus,
+                                                        2
+                        X
+                            e(ank /q) ≪k,ε X 1+ε−1/(300M ) .
+                            n⩽X
+                          (n,m)=1
+
+Choosing
+                                            1        1
+                                    ε=        2
+                                                ⩽
+                                         2000L    2000M 2
+furnishes (3.1).                                                                                □
+
+  Our main proposition is as follows.
+Proposition 3.2. Let P γ ⩽ X ⩽ P and 1 ⩽ M ⩽ L. Let m be a square-free product
+of at most R many primes, all exceeding k, such that
+                                           m ⩽ X M/k .
+Let c > 0 be as in Lemma 3.1, and let W ⩾ 1. If mk > X, then assume
+                                                          2
+                                         W 2 ⩽ X c/(2M ) .                                   (3.8)
+Let (cn )n⩽X be complex coefficients satisfying
+                                      X
+                                          |cn |2 ⩽ X.
+                                         n⩽X
+
+Then, for every fixed β ∈ T, there are at most Ok (W 2 ) many α ∈ T such that mk α = β
+and
+
+                                     X                         X
+                                              cn e(αnk ) ⩾       .
+                                      n⩽X
+                                                              2W
+                                    (n,m)=1
+
+Proof. Fix β ∈ T. Let
+                                       β+j
+                              αj =                  (0 ⩽ j < mk )
+                                        mk
+be the solutions α ∈ T to
+                                              mk α = β.
+10                        SAM CHOW AND RAINER DIETMANN
+
+Let J be the set of indices j for which
+
+                                    X                         X
+                                          cn e(αj nk ) ⩾        .
+                                 n⩽X
+                                                             2W
+                               (n,m)=1
+
+We wish to show that J := #J ≪k W 2 .
+  Put
+                        U = {n ∈ N : n ⩽ X, (n, m) = 1}.
+Consider the matrix
+                               V = (e(αj nk ))j∈J .
+                                                       n∈U
+Let K = V V ∗ be the Gram matrix of its rows, where V ∗ denotes the conjugate trans-
+pose of V . This is a Hermitian matrix of dimension J, with entries
+                         X                     X  (i − j)nk 
+                                          k
+                   Kij =     e((αi − αj )n ) =      e       k
+                                                                   .
+                         n∈U                   n⩽X
+                                                          m
+                                                  (n,m)=1
+
+Write
+                               i−j   a
+                                   =   ,          (a, q) = 1,
+                                mk   q
+where
+                                              mk
+                                     q=                                            (3.9)
+                                        gcd(i − j, mk )
+is the denominator corresponding to the entry Kij . Thus, each Kij is an exponential
+sum of the type considered in Lemma 3.1.
+   Let d | mk . Then q | d if and only if i ≡ j mod mk /d. Let K (d) be the matrix with
+entries given by                   (
+                              (d)    Kij , if i ≡ j mod mk /d
+                           Kij =
+                                     0,     otherwise.
+This is a matrix with mk /d many square blocks, namely one for each residue class.
+The dimension of a block is the number of j ∈ J lying in its residue class; this is at
+most d. Each block is a principal submatrix of K̃ (d) , which has entries
+                     (d)
+                            X
+                  K̃ij =          e((i − j)nk /d)      (0 ⩽ i, j < d).
+                             n⩽X
+                           (n,m)=1
+
+   The matrix K̃ (d) is circulant and hence diagonalised by the discrete Fourier trans-
+form [9, Theorem 3.2.2]. Indeed, for b mod d, the vector v(b) = (e(jb/d))0⩽j<d is an
+eigenvector, since
+                               X            X
+             (K̃ (d) v(b) )i =    e(ink /d)     e(j(b − nk )/d)
+                            n⩽X              j mod d
+                          (n,m)=1
+
+                       = d e(ib/d)#{n ⩽ X : (n, m) = 1, nk ≡ b mod d}.
+These form an orthogonal basis, and the eigenvalues of K̃ (d) are precisely
+                    λb := d #{n ⩽ X : (n, m) = 1, nk ≡ b mod d},
+                           A LINEAR BOUND IN WARING’S PROBLEM                                  11
+
+where b runs over residue classes modulo d.
+   As d | mk , every prime divisor of d exceeds k. For each invertible b mod d, Hensel’s
+lemma and the Chinese remainder theorem tell us that there are at most k ω(d) ⩽ k R
+many solutions to nk ≡ b mod d. For non-invertible b, there are no solutions among
+integers coprime to m. Consequently,
+                                            
+                                   R    X
+                           λb ⩽ dk        + 1 = k R (X + d).
+                                        d
+
+Any operator-norm bound for K̃ (d) also holds for its principal sub-matrices, so
+
+                                      ∥K (d) ∥op ⩽ k R (X + d).
+
+In particular,
+                                ∥K (d) ∥op ≪k X              (d ⩽ X).
+                     P        (=q)               (=q)
+ Note that K =       q|mk K          , where Kij        is Kij if (3.9) holds and 0 otherwise. By
+Möbius inversion,
+                                                X
+                                     K (=q) =          µ(q/d)K (d) .
+                                                 d|q
+
+As mk has at most (k + 1)R many divisors, it follows that
+
+                                        X
+                                               K (=q)        ≪ X.
+                                        q|mk
+                                        q⩽X             op
+
+  If mk ⩽ X, then every q | mk satisfies q ⩽ X and we obtain ∥K∥op ≪ X. Then
+
+                         JX 2
+                              ⩽ ∥V c∥22 ⩽ X∥V ∥2op = X∥K∥op ≪ X 2 ,
+                         4W 2
+and so J ≪ W 2 . We may therefore assume instead that mk > X, furnishing (3.8).
+  By Lemma 3.1, the L1 norm of any row of
+                                    X
+                                       K (=q)
+                                               q|mk
+                                               q>X
+
+                 2
+is Ok (JX 1−c/M ). The sum is a Hermitian matrix, so this is also a bound for its operator
+norm. With c = (cn ),
+
+                           JX 2                            2
+
+                              2
+                                ⩽ X∥K∥op ≪ X 2 (1 + JX −c/M ).
+                           4W
+                                                                                           2
+For P large, the bound (3.8) on W 2 precludes the possibility that 1 < JX −c/M . We
+                              2
+must instead have 1 ⩾ JX −c/M , and the desired conclusion J ≪ W 2 emerges.       □
+12                           SAM CHOW AND RAINER DIETMANN
+
+                                     4. Main iterator
+     In the context of (2.3) define, for W > 0,
+                    DS (X, W ) = X k meas{α ∈ T : |FS (α; X)| ⩾ X/W }.
+Note that if W < 1 then DS (X, W ) = 0. Note also that DS (X, W ) depends on the
+choice of primes indexed by I \ S. Put K0 = 2R+1 , and recall the set DT from (2.2).
+The following inequality is important, and is conceptually similar to [20, Lemma 2.1].
+Lemma 4.1. Let W ⩾ 1 and ∅ ̸= T ⊆ S. Assume that Proposition 3.2 applies to
+X, W for some M ∈ [1, L] and all m ∈ DT . Then
+                              X
+            DS (X, W ) ≪k W 3      m−1 DS\T (X/m, 2W )
+                                    m∈DT
+                                    X        X
+                               +                      mk1 DS\T1 (X/m1 , K0 W/m1 ).   (4.1)
+                                   ∅̸=T1 ⊆T m1 ∈DT1
+
+Proof. Let
+                            ES = {α ∈ T : |FS (α; X)| ⩾ X/W },
+and for m ∈ DT let
+                                              X
+                                Hm (α) =              fX/r (rk α).
+                                             r∈DS
+                                            (r,m)=1
+
+We start by treating α ∈ ES such that |Hm (α)| < X/(2W ) for some m ∈ DT . In this
+case,
+                          |FS (α; X) − Hm (α)| ⩾ X/(2W ).
+By the inclusion–exclusion principle,
+                                                       X
+                           FS (α; X) − Hm (α) =                 fX/r (rk α)
+                                                       r∈DS
+                                                      (r,m)>1
+
+is a ±1 linear combination of sub-sums over 1 < m1 | m. It follows that, for some
+m1 ∈ DT1 with T1 ⊆ T ,
+                             |FS\T1 (mk1 α; X/m1 )| ⩾ X/(K0 W ),
+wherein we have used Lemma 2.1. Recalling that multiplication by a positive integer is
+measure-preserving on T, and accounting for the normalising factor in the definition of
+DS (X, W ) we see that this case contributes the second term on the right side of (4.1).
+  Let us turn our attention to α ∈ ES such that |Hm (α)| ⩾ X/(2W ) for all m ∈ DT ,
+denoting the set of such α by E. Write
+                                  m
+                        um (α) = |FS\T (mk α; X/m)| ∈ [0, 1].
+                                  X
+By (2.5), if α ∈ E then
+                     X um (α)       1           X       1     1
+                                 ⩾    ,                    ⩾     ,
+                      m
+                           m       W           m∈D
+                                                        m    2W
+                                                          T
+                                                um (α)⩾1/(2W )
+                         A LINEAR BOUND IN WARING’S PROBLEM                        13
+
+whence,
+                   X meas{α ∈ E : um (α) ⩾ 1/(2W )}               meas(E)
+                                                              ⩾           .
+                  m∈DT
+                                         m                          2W
+  Given m ∈ DT , the quantity um (α) depends on the image β = mk α rather than
+specifically on α. Thus, by Proposition 3.2 applied to the trigonometric polynomial
+Hm (α) with coefficients in {0, 1},
+         meas{α ∈ E : um (α) ⩾ 1/(2W )} ≪k W 2 m−k (X/m)−k DS\T (X/m, 2W ).
+The upshot is that
+                                          X
+                     X k meas(E) ≪ W 3          m−1 DS\T (X/m, 2W ),
+                                         m∈DT
+
+and so this case contributes the first term to the right hand side of (4.1).       □
+
+                         5. Restricted mean value estimate
+  In this section, we use Lemma 4.1 to establish Theorem 1.3 in a more explicit form.
+Let c be as in Lemma 3.1. Put
+                                A0 = 640,        b = 1/64.
+For x ∈ [γ, 1] and λ ⩾ 0, define
+                                                                      !
+                                         log(x/γ)      1
+                     B(x, λ) = A0 kλ 1 +          +    p                  .
+                                             L      1 + λ/x
+Proposition 5.1. In the context of (2.3), uniformly for X = P x and W = P λ ⩾ 1,
+                               DS (X, W ) ≪k P 4kγ+B(x,λ) .
+Proof. We induct on #S. The trivial estimate DS (X, W ) ⩽ X k suffices if x ⩽ 4γ or
+B(x, λ) ⩾ kx. By (2.4), this solves the base case S = ∅. We may now assume that
+                      #S ⩾ 1,       x > 4γ,       z := λ/x < 1/A0 .
+Choose                                            √
+                           M = max{1, min{L, b/ z}},
+with the convention that M = L if z = 0. By (2.4),
+                           X                 x     3xM
+                               ai ⩾ x − 2γ > >         .
+                           i∈S
+                                             2      4k
+Moreover,
+                                          5   5    xM
+                              0 < ai <      = 10 <     .
+                                         4R  4k     8k
+We can choose T ⊆ S such that
+                             3xM   X        7xM
+                                 ⩽     ai ⩽     .
+                              4k   i∈T
+                                             8k
+  For m ∈ DT ,
+                         3xM/(4k) ⩽ d := logP m ⩽ xM/k ⩽ x/2,                   (5.1)
+14                          SAM CHOW AND RAINER DIETMANN
+
+so m ⩽ X M/k . If M = 1, then mk ⩽ X and Proposition 3.2 applies to every W ⩾ 1. If
+M > 1, then zM 2 ⩽ b2 and 4b2 = 1/1024 < c, so
+                                                          2
+                                  W 2 = X 2z ⩽ X c/(2M ) .
+Therefore Lemma 4.1 applies in both cases.
+  We claim that
+                             B(x, λ) − B(x − d, λ) ⩾ 3λ.                       (5.2)
+This is obvious if λ = 0. Now suppose λ > 0. For x − d ⩽ u ⩽ x, we see from (5.1)
+that
+                                      λ          1
+                                 z ⩽ ⩽ 2z <          ,
+                                      u         320
+whence,                              p                 √           √
+                 ∂      1              λ/u               z        2 z
+              u        p      =        p        ⩾               ⩾     .
+                ∂u 1 + λ/u      2(1 + λ/u)2       2(1 + 1/16)2     5
+Now
+                              Z x                                √ Z x
+                                               du            1 2 z          du
+      B(x, λ) − B(x − d, λ) =      u∂u B(u, λ)    ⩾ A0 kλ      +
+                               x−d             u             L    5     x−d u
+                                           √ 
+                                      1 2 z d
+                            ⩾ A0 kλ     +           .
+                                      L     5     x
+Hence by (5.1),
+                                                                  √ 
+                                            3A0 λM             1 2 z
+                    B(x, λ) − B(x − d, λ) ⩾                      +     .
+                                              4                L   5
+                                                               √
+If M = L then B(x, λ) − B(x − d, λ) ⩾ 3A0 λ/4 ⩾ 3λ. Otherwise M z ⩾ b and
+                       B(x, λ) − B(x − d, λ) ⩾ 3A0 λb/10 = 3λ.
+We have confirmed the claim (5.2) in all cases.
+  The analysis above reveals that B(x, λ) − A0 kλ is non-decreasing in x, and it is
+readily confirmed that it is also non-decreasing in λ. Now observe that
+                                  0 ⩽ ∂λ B(x, λ) ⩽ 3A0 k,                            (5.3)
+where the partial derivative is taken from the right at 0.
+  Lemma 4.1 bounds DS (X, W ) ≪k S1 + S2 , where
+                               X
+                    S1 = W 3       m−1 DS\T (X/m, 2W ),
+                               m∈DT
+                            X         X
+                    S2 =                      mk1 DS\T1 (X/m1 , K0 W/m1 )
+                           ∅̸=T1 ⊆T m1 ∈DT1
+
+and K0 = 2R+1 . Note that if 2W < 1 then DS\T (X/m, 2W ) = 0 so, by our inductive
+hypothesis,                     X
+                      S1 ≪ W 3      m−1 P 4kγ+B(x−d,λ+logP 2) .
+                                    m∈DT
+Now by (5.2), (5.3) and the mean value theorem,
+                                         X
+   S1 ≪ W 3 P 4kγ+B(x,λ)−3λ+3A0 k logP 2   m−1 ⩽ P 4kγ+B(x,λ) 23A0 k ≪k P 4kγ+B(x,λ) .
+                                         m∈DT
+                            A LINEAR BOUND IN WARING’S PROBLEM                                                     15
+
+  To bound S2 , write d1 = logP m1 . For d1 > λ + logP K0 =: ν, we have
+                                      DS\T1 (X/m1 , K0 W/m1 ) = 0.
+Now suppose instead that ν − d1 ⩾ 0. We also have d1 ⩽ d ⩽ x/2 and hence
+                                                   x − d1 ⩾ x/2 > λ.
+As B(x, λ) − A0 kλ is non-decreasing in each variable,
+                                B(x − d1 , ν − d1 ) ⩽ B(x, ν) − A0 kd1 .
+Thus, by our inductive hypothesis and (5.3),
+                     X          X                                                               ∞
+                                                                                                X       (1−A0 )k
+          S2 ≪                         mk1 P 4kγ+B(x−d1 ,ν−d1 ) ⩽ P 4kγ+B(x,ν)                         m1
+                  ∅̸=T1 ⊆T m1 ∈DT1                                                             m1 =1
+                            d1 ⩽ν
+                                               ∞
+                                               X         (1−A0 )k
+            ⩽ K 3A0 k P 4kγ+B(x,λ)                   m1              ≪k P 4kγ+B(x,λ) .
+                                           m1 =1
+
+                                                                                                                   □
+Corollary 5.2. For r = 3A0 k + 1 and F as in (2.3),
+                          Z
+                                                      2
+                              |F (α)|r dα ≪k P r−k+4/k .
+                                       T
+
+Proof. For t ∈ (0, 1], an application of Proposition 5.1 with W = 1/t delivers
+                         P k meas{α ∈ T : |F (α)| ⩾ tP } ≪ P 4kγ+B(1,λ) ,
+where W = P λ . As B(1, λ) ⩽ 3A0 kλ, we obtain
+                         meas{α ∈ T : |F (α)| ⩾ tP } ≪ P (4γ−1)k t−3A0 k .
+Since                                  Z |F (α)|/P                          Z 1
+                                 r                             r−1
+                 (|F (α)|/P ) =                           rt         dt =           rtr−1 1|F (α)|⩾tP dt,
+                                           0                                    0
+we have
+              Z                                    Z 1
+                            r                  r
+                     |F (α)| dα ≪ P          rtr−1 meas{α ∈ T : |F (α)| ⩾ tP } dt
+                 T                         0
+                                                  Z 1
+                                        r+(4γ−1)k
+                                     ≪P               rtr−1−3A0 k dt.
+                                                               0
+                                                                            2
+As kγ = k −2 and r = 3A0 k + 1, this is O(P r−k+4/k ).                                                             □
+
+                                       6. The circle method
+  In this section, we complete the proof of Theorem 1.1. For 1 ⩽ Q ⩽ P , define major
+arcs                          [
+                   M(Q) =          {α ∈ T : ∥α − a/q∥ ⩽ Q/(qP k )},
+                                     1⩽a⩽q⩽Q
+                                      (a,q)=1
+16                             SAM CHOW AND RAINER DIETMANN
+
+and write m = T \ M(P ) for the minor arcs. Let
+                            X                        Z 1
+                                   k
+                  S(q, a) =    e(ax /q),     V (ξ) =     e(ξtk ) dt.
+                                  x⩽q                              0
+
+   Smooth Weyl sums have played a prominent role in Waring’s problem since Vaughan’s
+landmark article [20]. For convenience, we leverage the most recent analyses, which
+were carried out by Brüdern and Wooley.
+                                                            2
+   Observe that Corollary 5.2 comes within a factor of P 4/k of the requisite saving
+of P k over the trivial bound. The following lemma will enable us to save more than
+     2
+P 4/k on the minor arcs using an additional 2k many variables. Recall that η is the
+smoothness parameter introduced in §2.
+Lemma 6.1 (Smooth Weyl sum estimates). Fix k ⩾ 14 and η > 0 sufficiently small.
+Then:
+(a) With ρ−1
+          k = k(log k + 8.02113),
+
+                                        sup |fP (α)| ≪k P 1−ρk .
+                                        α∈m
+
+(b) For some κk > 0 we have, uniformly for 1 ⩽ Q ⩽ P ,
+                       Z
+                                  |fP (α)|2k dα ≪k P k Q−κk .
+                               M(P )\M(Q)
+
+(c) There exists cη > 0 such that for any fixed Q we have, uniformly for
+                              q ⩽ Q,           (a, q) = 1,    |ξ| ⩽ Q,                 (6.1)
+     the approximation
+                 fY (a/q + ξ/Y k ) = cη Y q −1 S(q, a)V (ξ) + o(Y )         (Y → ∞)
+Proof. (a) Apply [5, Theorem 1.1].
+(b) Apply [4, Theorem 1.3] with
+                            u = 2k,           t = ⌊k/2⌋,     ω = ω ′ = 1.
+(c) By the estimate used immediately before [3, Equation (6.15)], we have
+                    fY (a/q + ξ/Y k ) = cη q −1 S(q, a)v(ξ/Y k ) + o(Y ),
+     where v(β) = k −1 m⩽Y k m−1+1/k e(βm). As explained on page 16 of [21],
+                       P
+                                            Z Y
+                                  k
+                  v(β) + O(1 + Y |β|) =          e(βγ k ) dγ = Y V (βY k ).
+                                                    0
+                                                                                          □
+  Recall the small, positive constant ω from (2.1), and let τ = (log(1 + ω))R . Also
+recall that Ak (P ) = {mu ⩽ P : m ∈ DI , u is (P/m)η -smooth}.
+Lemma 6.2 (Major arc asymptotic). For any fixed Q we have, uniformly for (6.1),
+             F (a/q + ξ/P k ) = cη τ P q −1 S(q, a)V (ξ) + o(P )            (P → ∞).
+In particular,
+                                   #Ak (P ) = (cη τ + o(1))P.
+                          A LINEAR BOUND IN WARING’S PROBLEM                                      17
+
+Proof. Recalling the setup from §2, we have i∈I ai ⩽ 1 − 2γ. For m ∈ DI , we apply
+                                             P
+Part (c) of Lemma 6.1 with Y = P/m ⩾ P γ . Observe that (m, q) = 1, since P is large,
+so S(q, mk a) = S(q, a) by permuting the residue classes. Summing over m yields
+                                 X
+              F (a/q + ξ/P k ) =     fY (mk a/q + ξ/Y k )
+                                       m∈DI
+                                       X
+                                  =           (cη P m−1 q −1 S(q, a)V (ξ) + o(P/m)).
+                                       m∈DI
+
+It follows from Mertens’s theorem that
+                             X
+                                 m−1 ∼ τ                  (P → ∞),
+                                  m∈DI
+
+and substituting this completes the proof.                                                        □
+  Note that Corollary 5.2 and Lemma 6.2 imply Theorem 1.3 with dk = cη τ .
+Proof of Theorem 1.1. Let N be a large, positive integer, and let
+              P = N 1/k ,         r = 3A0 k + 1,           s ⩾ 2k + r = 1922k + 1.
+By orthogonality,
+                                  Z
+                    Rs,k (N ) ⩾        fP (α)s−r F (α)r e(−N α) dα =: R̃(N ).
+                                   T
+By Part (a) of Lemma 6.1, and Corollary 5.2,
+           Z                                                   Z
+                      s−r   r         s−r−2k                2k
+               |fP (α) F (α) | dα ⩽ P        (sup |fP (α)|)      |F (α)|r dα
+             m                                         α∈m                 T
+                                                  s−k+4/k2 −2/(log k+8.02113)
+                                          ≪k P                                  = o(P s−k ).   (6.2)
+The trivial bounds |fP (α)| ⩽ P and |F (α)| ⩽ P , together with Part (b) of Lemma 6.1,
+yield                Z
+                                       |fP (α)s−r F (α)r | dα ≪ P s−k Q−κk ,                   (6.3)
+                         M(P )\M(Q)
+uniformly for 1 ⩽ Q ⩽ P .
+   We take Q to be large but fixed. Define the truncated singular series and truncated
+singular integral by
+                 X X                                          Z Q
+                            −1        s
+     Ss,Q (N ) =          (q S(q, a)) e(−N a/q),       Js,Q =      V (ξ)s e(−ξ) dξ,
+                   q⩽Q a mod q                                                  −Q
+                       (a,q)=1
+
+respectively. We also define an enlarged set of major arcs
+                               [                   a
+                                                              
+                                                            k
+                    K(Q) =            α∈T: α−          ⩽ Q/P .
+                             1⩽a⩽q⩽Q
+                                                    q
+                                  (a,q)=1
+
+These all have the same width, which will lead us to the singular integral Js,Q . Using
+Part (c) of Lemma 6.1 for fP , and using Lemma 6.2 for F , we obtain
+           Z
+                fP (α)s−r F (α)r e(−N α) dα = csη τ r P s Ss,Q (N )J′s,Q + o(P s−k ),
+            K(Q)
+18                                SAM CHOW AND RAINER DIETMANN
+
+where                             Z
+                        J′s,Q =               V (P k β)s e(−N β) dβ = P −k Js,Q .
+                                  |β|⩽QP −k
+Thus,
+            Z
+                    fP (α)s−r F (α)r e(−N α) dα = csη τ r Ss,Q (N )Js,Q P s−k + o(P s−k ).      (6.4)
+             K(Q)
+
+     Combining (6.2), (6.3) and (6.4) furnishes
+           Rs,k (N ) ⩾ R̃(N ) = csη τ r Ss,Q (N )Js,Q P s−k + o(P s−k ) + O(P s−k Q−κk ).
+The classical theory [21, Chapter 4] tells us that, as Q → ∞, the truncated quantities
+Ss,Q (N ), Js,Q converge uniformly in N to some Ss (N ), Js > 0 respectively, and that
+Ss (N ) ≫s 1. The implied constant in O(P s−k Q−κk ) does not depend on Q. Taking Q
+to be a sufficiently large constant, and then taking P large, we conclude that
+                                          Rs,k (N ) ≫ P s−k .
+                                                                                                   □
+
+                                              References
+ [1] J. Bourgain, C. Demeter and L. Guth, Proof of the main conjecture in Vinogradov’s Mean Value
+     Theorem for degrees higher than three, Ann. of Math. (2) 184 (2016), 633–682.
+ [2] J. Bourgain, On the Vinogradov mean value, Proc. Steklov Inst. Math. 296 (2017), 30–40.
+ [3] J. Brüdern and T. D. Wooley, On Waring’s problem for larger powers, J. Reine Angew. Math.
+     805 (2023), 115–142.
+ [4] J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on major arcs, Int. Math. Res.
+     Not. 2024, 14662–14688.
+ [5] J. Brüdern and T. D. Wooley, Estimates for smooth Weyl sums on minor arcs, Bull. Lond. Math.
+     Soc. 57 (2025), 657–668.
+ [6] J. W. S. Cassels and R. C. Vaughan, Ivan Matveevich Vinogradov, Bull. London Math. Soc. 17
+     (1985), 584–600.
+ [7] H. Davenport, On sums of positive integral k th powers, Proc. Roy. Soc. London Ser. A 170 (1939),
+     293–299.
+ [8] H. Davenport, On sums of positive integral k th powers, Amer. J. Math. 64 (1942), 189–198.
+ [9] P. J. Davis, Circulant Matrices, first edition, Wiley-Interscience, New York, 1979.
+[10] G. H. Hardy and J. E. Littlewood, Some problems of ‘Partitio Numerorum’: IV. The singular
+     series in Waring’s problem and the value of the number G(k), Math. Z. 12 (1922), 161–188.
+[11] G. H. Hardy and J. E. Littlewood, Some problems of ‘Partitio Numerorum’ (VI): Further re-
+     searches in Waring’s problem, Math. Z. 23 (1925), 1–37.
+[12] G. H. Hardy and E. M. Wright, An introduction to the theory of numbers, sixth edition, Oxford
+     University Press, Oxford, 2008.
+[13] M. Hase-Liu, The asymptotic in Waring’s problem over function fields beyond twice the degree,
+     arXiv:2609.11888.
+[14] D. Hilbert, Beweis für Darstellbarkeit der ganzen Zahlen durch eine feste Anzahl nter Potenzen
+     Waringsche Problem, Nach. Königl. Ges. Wiss. Göttingen math.-phys. Kl. (1909), 17–36, Math.
+     Ann. 67 (1909), 281–300.
+[15] L.-K. Hua, On Waring’s problem, Quart. J. Math. Oxford 9 (1938), 199–202.
+[16] N. M. Korobov, Estimates of trigonometric sums and their applications, Uspekhi Mat. Nauk 13
+     (1958), 185–192.
+[17] J. Maynard, Sums of three positive cubes, J. London Math. Soc. (2) 113 (2026), e70554.
+[18] H. L. Montgomery, Topics in multiplicative number theory, Lecture Notes in Math. 227, Springer–
+     Verlag, Berlin–New York, 1971.
+                          A LINEAR BOUND IN WARING’S PROBLEM                                   19
+
+[19] W. Sawin, The asymptotic in Waring’s problem over function fields via a singular locus in the
+     circle method, Geom. Funct. Anal. 36 (2026), 642–706.
+[20] R. C. Vaughan, A new iterative method in Waring’s problem, Acta Math. 162 (1989), 1–71.
+[21] R. C. Vaughan, The Hardy–Littlewood Method, second edition, Cambridge Tracts in Mathematics
+     125, Cambridge University Press, Cambridge, 1997.
+[22] R. C. Vaughan and T. D. Wooley, Waring’s Problem: A Survey, Number theory for the millen-
+     nium III, 301–340, A. K. Peters, Natick, MA, 2002.
+[23] I. M. Vinogradov, On the upper bound of G(n) in Waring’s problem, Izv. Akad. Nauk SSSR
+     (1934), 1455–1469.
+[24] I. M. Vinogradov, New estimates for Weyl sums, Dokl. Akad. Nauk SSSR 8 (1935), 195–198.
+[25] I. M. Vinogradov, A new estimate of the function ζ(1 + it), Izv. Akad. Nauk SSSR Ser. Mat. 22
+     (1958), 161–164.
+[26] E. Waring, Meditationes algebraicae, Typis Academicis, J. Archdeacon, Cantabrigiae, 1770.
+[27] H. Weyl, Über die Gleichverteilung von Zahlen mod Eins, Math. Ann. 77 (1916), 313–352.
+[28] T. D. Wooley, Large improvements in Waring’s problem, Ann. of Math. (2) 135 (1992), 131–164.
+[29] T. D. Wooley, The cubic case of the main conjecture in Vinogradov’s mean value theorem, Adv.
+     Math. 294 (2016), 532–561.
+[30] T. D. Wooley, Nested efficient congruencing and relatives of Vinogradov’s mean value theorem,
+     Proc. London Math. Soc. (3) 118 (2019), 942–1016.
+
+  Mathematics Institute, Zeeman Building, University of Warwick, Coventry CV4
+7AL, United Kingdom
+  Email address: Sam.Chow@warwick.ac.uk
+
+  Department of Computing, Security and Mathematics, Royal Holloway, University
+of London, Egham TW20 0EX, United Kingdom
+  Email address: Rainer.Dietmann@rhul.ac.uk
+
